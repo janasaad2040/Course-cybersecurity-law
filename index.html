@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دورة القانون السيبراني الاحترافية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#c9a84c;--gold2:#e8c97a;--dark:#0a0e1a;--dark2:#111827;
+  --dark3:#1a2235;--dark4:#1e2a3a;--navy:#0d1b2e;
+  --text:#e8eaf0;--text2:#a0aec0;--text3:#64748b;
+  --green:#22c55e;--red:#ef4444;--blue:#3b82f6;--purple:#a855f7;
+  --orange:#f97316;--cyan:#06b6d4;
+  --border:rgba(201,168,76,0.15);--border2:rgba(201,168,76,0.3);
+  --shadow:0 4px 24px rgba(0,0,0,0.5);
+}
+body{font-family:'Cairo',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden}
+a{color:var(--gold);text-decoration:none}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:40px 20px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,0.08) 0%,transparent 70%),
+             linear-gradient(180deg,#0a0e1a 0%,#0d1b2e 100%);
+  position:relative;overflow:hidden;
+}
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle,rgba(201,168,76,0.05) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(201,168,76,0.1);border:1px solid var(--border2);
+  border-radius:100px;padding:8px 20px;font-size:13px;
+  color:var(--gold2);margin-bottom:32px;letter-spacing:1px;
+}
+.hero-title{
+  font-family:'Amiri',serif;font-size:clamp(2.2rem,5vw,4rem);
+  font-weight:700;line-height:1.3;
+  background:linear-gradient(135deg,var(--gold2),var(--gold),#a07830);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:16px;
+}
+.hero-sub{font-size:clamp(1rem,2vw,1.3rem);color:var(--text2);max-width:700px;line-height:1.8;margin-bottom:40px}
+.hero-stats{
+  display:flex;gap:40px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:48px;
+}
+.stat-item{text-align:center}
+.stat-num{font-size:2rem;font-weight:900;color:var(--gold);display:block}
+.stat-lbl{font-size:12px;color:var(--text3);letter-spacing:1px}
+.btn-start{
+  background:linear-gradient(135deg,var(--gold),#a07830);
+  color:#000;font-family:'Cairo',sans-serif;font-size:1.1rem;
+  font-weight:700;padding:18px 48px;border:none;border-radius:50px;
+  cursor:pointer;transition:all .3s;box-shadow:0 8px 32px rgba(201,168,76,0.3);
+  letter-spacing:1px;
+}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,0.5)}
+.modules-preview{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;max-width:900px;margin:48px auto 0;
+}
+.mp-item{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:12px;padding:16px;text-align:right;
+  transition:.3s;cursor:default;
+}
+.mp-item:hover{background:rgba(201,168,76,0.05);border-color:var(--border2)}
+.mp-num{font-size:11px;color:var(--gold);font-weight:700;margin-bottom:4px}
+.mp-name{font-size:13px;color:var(--text2);line-height:1.5}
+
+/* ── APP LAYOUT ── */
+#app{display:none;height:100vh;overflow:hidden}
+.topbar{
+  height:60px;background:var(--dark2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 24px;gap:16px;
+  position:fixed;top:0;left:0;right:0;z-index:100;
+}
+.topbar-logo{
+  font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold);
+  font-weight:700;white-space:nowrap;
+}
+.topbar-progress{flex:1;max-width:300px;height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden}
+.topbar-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:10px;transition:.5s}
+.topbar-pct{font-size:12px;color:var(--gold);min-width:40px}
+.btn-back{
+  background:transparent;border:1px solid var(--border2);color:var(--gold);
+  padding:6px 16px;border-radius:20px;cursor:pointer;font-family:'Cairo',sans-serif;
+  font-size:13px;transition:.3s;
+}
+.btn-back:hover{background:rgba(201,168,76,0.1)}
+
+.layout{display:flex;margin-top:60px;height:calc(100vh - 60px)}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:280px;min-width:280px;background:var(--dark2);
+  border-left:1px solid var(--border);overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+.sb-title{
+  padding:20px;font-size:11px;letter-spacing:2px;
+  color:var(--text3);border-bottom:1px solid var(--border);
+  text-transform:uppercase;
+}
+.mod-btn{
+  width:100%;text-align:right;padding:14px 20px;
+  background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.03);
+  cursor:pointer;display:flex;align-items:flex-start;gap:12px;
+  transition:.2s;font-family:'Cairo',sans-serif;
+  position:relative;
+}
+.mod-btn:hover{background:rgba(201,168,76,0.05)}
+.mod-btn.active{background:rgba(201,168,76,0.08);border-right:3px solid var(--gold)}
+.mod-btn.done .mb-icon{background:var(--green);color:#000}
+.mb-icon{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--text3);flex-shrink:0;font-weight:700;
+  transition:.3s;margin-top:2px;
+}
+.mb-icon.done-icon{background:var(--green)!important;color:#000!important}
+.mb-text{flex:1;text-align:right}
+.mb-name{font-size:13px;color:var(--text);font-weight:600;display:block;line-height:1.4}
+.mb-sub{font-size:11px;color:var(--text3);display:block;margin-top:2px}
+
+/* ── MAIN CONTENT ── */
+.main{flex:1;overflow-y:auto;padding:40px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.main::-webkit-scrollbar{width:6px}
+.main::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+.mod-header{margin-bottom:36px}
+.mod-tag{
+  display:inline-block;background:rgba(201,168,76,0.1);
+  border:1px solid var(--border2);border-radius:20px;
+  padding:4px 14px;font-size:11px;color:var(--gold);
+  letter-spacing:1px;margin-bottom:12px;
+}
+.mod-title{font-family:'Amiri',serif;font-size:2rem;color:var(--gold2);font-weight:700;line-height:1.3;margin-bottom:8px}
+.mod-desc{font-size:1rem;color:var(--text2);line-height:1.9}
+
+/* ── CONTENT BLOCKS ── */
+.section{margin-bottom:36px}
+.section-title{
+  font-size:1.1rem;font-weight:700;color:var(--gold);
+  margin-bottom:16px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.section-title::before{content:'';width:3px;height:18px;background:var(--gold);border-radius:2px;flex-shrink:0}
+
+.info-card{
+  background:var(--dark3);border:1px solid var(--border);
+  border-radius:14px;padding:24px;margin-bottom:20px;
+  line-height:1.9;font-size:0.95rem;color:var(--text2);
+}
+.info-card h4{color:var(--text);font-size:1rem;font-weight:700;margin-bottom:10px}
+.info-card ul{padding-right:20px}
+.info-card ul li{margin-bottom:8px;position:relative}
+.info-card ul li::marker{color:var(--gold)}
+
+/* ── CASE STUDY ── */
+.case-card{
+  background:linear-gradient(135deg,rgba(201,168,76,0.05),rgba(201,168,76,0.02));
+  border:1px solid var(--border2);border-radius:16px;
+  overflow:hidden;margin-bottom:24px;
+}
+.case-header{
+  background:rgba(201,168,76,0.08);padding:18px 24px;
+  display:flex;align-items:flex-start;gap:14px;
+  border-bottom:1px solid var(--border);
+}
+.case-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--gold);display:flex;align-items:center;
+  justify-content:center;font-size:1.3rem;flex-shrink:0;
+}
+.case-meta{flex:1}
+.case-title{font-size:1.05rem;font-weight:700;color:var(--gold2);margin-bottom:4px}
+.case-subtitle{font-size:12px;color:var(--text3)}
+.case-body{padding:24px}
+.case-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.fact-item{
+  background:rgba(255,255,255,0.04);border-radius:10px;
+  padding:12px;text-align:center;
+}
+.fact-label{font-size:10px;color:var(--text3);letter-spacing:1px;margin-bottom:4px}
+.fact-val{font-size:1rem;font-weight:700;color:var(--text)}
+.case-timeline{position:relative;padding-right:24px}
+.case-timeline::before{
+  content:'';position:absolute;right:6px;top:0;bottom:0;
+  width:2px;background:var(--border2);
+}
+.timeline-item{position:relative;margin-bottom:20px;padding-right:28px}
+.timeline-item::before{
+  content:'';position:absolute;right:-6px;top:6px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--gold);border:2px solid var(--dark3);
+}
+.tl-date{font-size:11px;color:var(--gold);font-weight:700;margin-bottom:4px}
+.tl-text{font-size:13px;color:var(--text2);line-height:1.7}
+.legal-outcome{
+  background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);
+  border-radius:10px;padding:16px;margin-top:16px;
+}
+.lo-title{font-size:12px;color:var(--green);font-weight:700;margin-bottom:8px;letter-spacing:1px}
+.lo-text{font-size:13px;color:var(--text2);line-height:1.8}
+
+/* ── SCENARIO CARD ── */
+.scenario-card{
+  background:var(--dark4);border:1px solid rgba(59,130,246,0.2);
+  border-radius:16px;overflow:hidden;margin-bottom:24px;
+}
+.sc-header{
+  background:rgba(59,130,246,0.08);padding:16px 24px;
+  border-bottom:1px solid rgba(59,130,246,0.15);
+  display:flex;align-items:center;gap:12px;
+}
+.sc-badge{
+  background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);
+  border-radius:20px;padding:4px 14px;font-size:11px;color:#60a5fa;
+  letter-spacing:1px;
+}
+.sc-title{font-size:1rem;font-weight:700;color:#93c5fd}
+.sc-body{padding:24px}
+.sc-situation{
+  background:rgba(255,255,255,0.04);border-radius:10px;
+  padding:16px;margin-bottom:20px;
+  border-right:3px solid var(--blue);
+}
+.sc-sit-label{font-size:11px;color:var(--blue);font-weight:700;margin-bottom:6px;letter-spacing:1px}
+.sc-sit-text{font-size:14px;color:var(--text2);line-height:1.8}
+.step-list{counter-reset:step-counter;list-style:none;padding:0}
+.step-list li{
+  counter-increment:step-counter;
+  position:relative;padding:16px 56px 16px 16px;
+  margin-bottom:12px;
+  background:rgba(255,255,255,0.03);border-radius:10px;
+  border:1px solid rgba(255,255,255,0.05);
+  font-size:14px;color:var(--text2);line-height:1.8;
+}
+.step-list li::before{
+  content:counter(step-counter);
+  position:absolute;right:16px;top:14px;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--gold);color:#000;
+  font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-list li strong{color:var(--text)}
+
+/* ── LAW REF ── */
+.law-ref{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);
+  border-radius:6px;padding:3px 10px;font-size:12px;color:#c084fc;
+  margin:2px;
+}
+.law-ref::before{content:'⚖️';font-size:11px}
+
+/* ── TIP/WARN ── */
+.tip{
+  background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);
+  border-radius:10px;padding:16px;margin:16px 0;
+  font-size:13px;color:var(--text2);line-height:1.8;
+  border-right:3px solid var(--cyan);
+}
+.tip::before{content:'💡 نصيحة: ';color:var(--cyan);font-weight:700}
+.warn{
+  background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);
+  border-radius:10px;padding:16px;margin:16px 0;
+  font-size:13px;color:var(--text2);line-height:1.8;
+  border-right:3px solid var(--orange);
+}
+.warn::before{content:'⚠️ تحذير: ';color:var(--orange);font-weight:700}
+
+/* ── COMPARISON TABLE ── */
+.comp-table{width:100%;border-collapse:collapse;font-size:13px;margin:16px 0}
+.comp-table th{
+  background:rgba(201,168,76,0.08);color:var(--gold);
+  padding:12px 16px;text-align:right;font-weight:700;
+  border:1px solid var(--border);
+}
+.comp-table td{
+  padding:11px 16px;border:1px solid rgba(255,255,255,0.05);
+  color:var(--text2);line-height:1.6;vertical-align:top;
+}
+.comp-table tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
+
+/* ── DOC BOX ── */
+.doc-box{
+  background:#0a0e1a;border:1px solid rgba(201,168,76,0.2);
+  border-radius:10px;padding:20px;margin:16px 0;
+  font-family:'Courier New',monospace;font-size:12px;
+  color:#a3b3cc;line-height:1.9;direction:rtl;
+  position:relative;
+}
+.doc-box::before{
+  content:'📄 نموذج وثيقة';position:absolute;top:-10px;right:16px;
+  background:var(--dark);padding:0 8px;font-size:11px;
+  color:var(--gold);font-family:'Cairo',sans-serif;
+}
+
+/* ── QUIZ ── */
+.quiz-wrap{
+  background:var(--dark3);border:1px solid var(--border2);
+  border-radius:16px;padding:32px;margin-top:40px;
+}
+.qw-title{
+  font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold2);
+  font-weight:700;margin-bottom:8px;
+}
+.qw-sub{font-size:13px;color:var(--text3);margin-bottom:24px}
+.qw-question{
+  font-size:1rem;color:var(--text);font-weight:600;
+  margin-bottom:20px;line-height:1.7;
+  background:rgba(201,168,76,0.05);border-right:3px solid var(--gold);
+  padding:16px;border-radius:8px;
+}
+.qw-opts{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.qw-opt{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:10px;padding:14px 18px;cursor:pointer;
+  font-family:'Cairo',sans-serif;font-size:14px;color:var(--text2);
+  text-align:right;transition:.2s;display:flex;align-items:center;gap:12px;
+}
+.qw-opt:hover{background:rgba(201,168,76,0.06);border-color:var(--border2)}
+.qw-opt.correct{background:rgba(34,197,94,0.1);border-color:var(--green);color:var(--text)}
+.qw-opt.wrong{background:rgba(239,68,68,0.1);border-color:var(--red);color:var(--text)}
+.qw-opt .opt-letter{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
+.qw-explain{
+  display:none;background:rgba(201,168,76,0.06);
+  border:1px solid var(--border2);border-radius:10px;
+  padding:16px;font-size:13px;color:var(--text2);line-height:1.9;
+  margin-top:12px;
+}
+.qw-explain.show{display:block}
+.btn-next{
+  background:linear-gradient(135deg,var(--gold),#a07830);
+  color:#000;font-family:'Cairo',sans-serif;font-weight:700;
+  font-size:1rem;padding:14px 36px;border:none;border-radius:50px;
+  cursor:pointer;margin-top:20px;display:none;transition:.3s;
+}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(201,168,76,0.4)}
+
+/* ── CERTIFICATE ── */
+.cert-page{
+  display:none;flex-direction:column;align-items:center;
+  justify-content:center;min-height:80vh;text-align:center;padding:40px;
+}
+.cert-box{
+  background:linear-gradient(135deg,var(--dark3),var(--dark4));
+  border:2px solid var(--gold);border-radius:20px;
+  padding:60px;max-width:700px;width:100%;
+  box-shadow:0 0 60px rgba(201,168,76,0.15),inset 0 0 60px rgba(201,168,76,0.02);
+  position:relative;overflow:hidden;
+}
+.cert-box::before{
+  content:'';position:absolute;inset:8px;
+  border:1px solid rgba(201,168,76,0.2);border-radius:14px;pointer-events:none;
+}
+.cert-seal{font-size:4rem;margin-bottom:20px}
+.cert-title-ar{
+  font-family:'Amiri',serif;font-size:1.4rem;color:var(--text3);
+  margin-bottom:8px;letter-spacing:3px;
+}
+.cert-name{
+  font-family:'Amiri',serif;font-size:2.5rem;color:var(--gold2);
+  font-weight:700;margin:16px 0;
+}
+.cert-course{font-size:1rem;color:var(--text2);line-height:1.8;margin:16px 0}
+.cert-date{font-size:13px;color:var(--text3);margin-top:24px}
+.cert-id{
+  background:rgba(201,168,76,0.1);border:1px solid var(--border2);
+  border-radius:6px;padding:6px 16px;font-size:11px;color:var(--gold);
+  display:inline-block;margin-top:16px;letter-spacing:2px;font-family:'Courier New',monospace;
+}
+
+/* ── CONTENT NAV ── */
+.content-nav{
+  display:flex;gap:12px;margin-top:40px;padding-top:24px;
+  border-top:1px solid var(--border);
+}
+.btn-cn{
+  flex:1;padding:14px;border-radius:12px;cursor:pointer;
+  font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;
+  transition:.3s;border:1px solid var(--border2);
+  background:rgba(201,168,76,0.05);color:var(--gold);
+}
+.btn-cn:hover{background:rgba(201,168,76,0.1)}
+.btn-cn:disabled{opacity:.3;cursor:not-allowed}
+.btn-cn.primary{
+  background:linear-gradient(135deg,var(--gold),#a07830);
+  color:#000;border:none;
+}
+.btn-cn.primary:hover{box-shadow:0 6px 24px rgba(201,168,76,0.4)}
+
+/* ── GRID LAYOUTS ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:800px){.two-col,.three-col{grid-template-columns:1fr}.sidebar{display:none}}
+
+.highlight-box{
+  background:rgba(201,168,76,0.06);border:1px solid var(--border2);
+  border-radius:12px;padding:20px;margin:16px 0;
+}
+.hb-title{font-size:14px;font-weight:700;color:var(--gold2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.hb-body{font-size:13px;color:var(--text2);line-height:1.9}
+
+.badge{
+  display:inline-block;padding:3px 10px;border-radius:20px;
+  font-size:11px;font-weight:700;margin:2px;letter-spacing:0.5px;
+}
+.badge-gold{background:rgba(201,168,76,0.15);color:var(--gold)}
+.badge-blue{background:rgba(59,130,246,0.15);color:#60a5fa}
+.badge-green{background:rgba(34,197,94,0.15);color:var(--green)}
+.badge-red{background:rgba(239,68,68,0.15);color:#f87171}
+.badge-purple{background:rgba(168,85,247,0.15);color:#c084fc}
+
+.penalty-box{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;margin:16px 0;
+}
+.pen-item{
+  background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.15);
+  border-radius:10px;padding:14px;text-align:center;
+}
+.pen-crime{font-size:11px;color:#f87171;font-weight:700;margin-bottom:6px}
+.pen-sentence{font-size:1rem;font-weight:900;color:var(--text)}
+.pen-fine{font-size:11px;color:var(--text3);margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-badge">⚖️ دورة مهنية متخصصة · المستوى الاحترافي</div>
+  <h1 class="hero-title">القانون السيبراني<br>للمحامي المتخصص</h1>
+  <p class="hero-sub">
+    الدورة الأشمل والأعمق في اللغة العربية لتأهيلك كمحامٍ متخصص في الجرائم الإلكترونية
+    وحماية البيانات والأمن السيبراني — مع قضايا حقيقية ومحاكاة واقعية وأدوات عملية
+  </p>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">10</span><span class="stat-lbl">وحدات تعليمية</span></div>
+    <div class="stat-item"><span class="stat-num">47+</span><span class="stat-lbl">قضية حقيقية</span></div>
+    <div class="stat-item"><span class="stat-num">30+</span><span class="stat-lbl">سيناريو تطبيقي</span></div>
+  </div>
+  <button class="btn-start" onclick="startCourse()">ابدأ الدورة الآن ◀</button>
+  <div class="modules-preview">
+    <div class="mp-item"><div class="mp-num">الوحدة 01</div><div class="mp-name">مقدمة في القانون السيبراني</div></div>
+    <div class="mp-item"><div class="mp-num">الوحدة 02</div><div class="mp-name">الأطر الدولية والمعاهدات</div></div>
+    <div class="mp-item"><div class="mp-num">الوحدة 03</div><div class="mp-name">التشريعات العربية والإقليمية</div></div>
+    <div class="mp-item"><div class="mp-num">الوحدة 04</div><div class="mp-name">أنواع الجرائم الإلكترونية</div></div>
+    <div class="mp-item"><div class="mp-num">الوحدة 05</div><div class="mp-name">حماية البيانات والخصوصية</div></div>
+    <div class="mp-item"><div class="mp-num">الوحدة 06</div><div class="mp-name">الملكية الفكرية الرقمية</div></div>
+    <div class="mp-item"><div class="mp-num">الوحدة 07</div><div class="mp-name">الأدلة الرقمية في المحاكم</div></div>
+    <div class="mp-item"><div class="mp-num">الوحدة 08</div><div class="mp-name">المسؤولية القانونية والامتثال</div></div>
+    <div class="mp-item"><div class="mp-num">الوحدة 09</div><div class="mp-name">مهارات المحامي المتخصص</div></div>
+    <div class="mp-item"><div class="mp-num">الوحدة 10</div><div class="mp-name">بناء المسيرة المهنية</div></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <button class="btn-back" onclick="backToHero()">▶ الرئيسية</button>
+    <span class="topbar-logo">⚖️ القانون السيبراني</span>
+    <div class="topbar-progress"><div class="topbar-bar" id="topbar-bar" style="width:0%"></div></div>
+    <span class="topbar-pct" id="topbar-pct">0%</span>
+  </div>
+  <div class="layout">
+    <div class="main" id="main"></div>
+    <div class="sidebar">
+      <div class="sb-title">محتوى الدورة</div>
+      <div id="sidebar-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MODULES = [
+
+{
+  title:"مقدمة في القانون السيبراني",
+  sub:"الأسس المفاهيمية والإطار العام",
+  icon:"⚖️",
+  content:`
+<div class="mod-header">
+  <div class="mod-tag">الوحدة 01 · المقدمة الأساسية</div>
+  <h2 class="mod-title">مقدمة في القانون السيبراني</h2>
+  <p class="mod-desc">قبل أن تتعامل مع أي قضية إلكترونية، يجب أن تفهم طبيعة الفضاء الإلكتروني كبيئة قانونية فريدة. هذه الوحدة تُرسي الأسس المفاهيمية التي يبنى عليها كل شيء لاحق.</p>
+</div>
+
+<div class="section">
+<div class="section-title">ما هو القانون السيبراني ولماذا يختلف عن القانون التقليدي؟</div>
+<div class="info-card">
+<h4>التعريف الشامل</h4>
+القانون السيبراني (Cyber Law / Cyberlaw) هو منظومة القواعد القانونية التي تحكم الأنشطة والمعاملات والجرائم التي تجري عبر الفضاء الإلكتروني أو باستخدام تقنيات المعلومات والاتصالات. ليس فرعاً واحداً بل <strong>حقل قانوني متعدد التخصصات</strong> يجمع:
+<ul>
+<li>القانون الجنائي (الجرائم الإلكترونية وعقوباتها)</li>
+<li>القانون المدني (المسؤولية التقصيرية الرقمية، العقود الإلكترونية)</li>
+<li>قانون الخصوصية وحماية البيانات</li>
+<li>قانون الملكية الفكرية في البيئة الرقمية</li>
+<li>القانون الدولي العام (الصراعات السيبرانية، الاختصاص القضائي)</li>
+<li>قانون الاتصالات والتقنية</li>
+</ul>
+</div>
+
+<div class="two-col">
+<div class="info-card">
+<h4>🌐 خصائص الفضاء الإلكتروني</h4>
+<ul>
+<li><strong>اللاحدودية:</strong> الجريمة تُرتكب في دولة وتؤثر في دولة أخرى</li>
+<li><strong>السرعة والتلقائية:</strong> الضرر قد يحدث في ميلي-ثانية</li>
+<li><strong>إخفاء الهوية:</strong> صعوبة تحديد الفاعل</li>
+<li><strong>تعدد الأطراف:</strong> مزودو خدمة، منصات، مستخدمون</li>
+<li><strong>الأدلة الرقمية:</strong> قابلة للحذف والتزوير بسهولة</li>
+<li><strong>التطور السريع:</strong> التقنية تسبق التشريع دائماً</li>
+</ul>
+</div>
+<div class="info-card">
+<h4>⚖️ التحديات القانونية الفريدة</h4>
+<ul>
+<li><strong>الاختصاص القضائي:</strong> أي محكمة مختصة؟</li>
+<li><strong>القانون الواجب التطبيق:</strong> قانون أي دولة؟</li>
+<li><strong>التعاون الدولي:</strong> تسليم المجرمين الإلكترونيين</li>
+<li><strong>إثبات الجريمة:</strong> قبول الأدلة الرقمية</li>
+<li><strong>مسؤولية الوسيط:</strong> هل يُسأل مزود الخدمة؟</li>
+<li><strong>الأضرار غير المادية:</strong> كيف تُقدَّر؟</li>
+</ul>
+</div>
+</div>
+
+<div class="tip">المحامي المتخصص في القانون السيبراني يجب أن يتعلم أساسيات التقنية — ليس ليصبح مبرمجاً، بل ليفهم ما يناقشه خبراء الجانب التقني أمام المحكمة ويستطيع الرد عليهم باحتراف.</div>
+</div>
+
+<div class="section">
+<div class="section-title">القضية الافتتاحية: خرق LinkedIn الكبير</div>
+<div class="case-card">
+  <div class="case-header">
+    <div class="case-icon">🏢</div>
+    <div class="case-meta">
+      <div class="case-title">خرق بيانات LinkedIn — 700 مليون مستخدم (2021)</div>
+      <div class="case-subtitle">قضية توضيحية للمبادئ الأساسية في القانون السيبراني</div>
+    </div>
+  </div>
+  <div class="case-body">
+    <div class="case-facts">
+      <div class="fact-item"><div class="fact-label">المتضررون</div><div class="fact-val">700 مليون</div></div>
+      <div class="fact-item"><div class="fact-label">الغرامة الأولية</div><div class="fact-val">€310 مليون</div></div>
+      <div class="fact-item"><div class="fact-label">القانون المطبّق</div><div class="fact-val">GDPR الأوروبي</div></div>
+      <div class="fact-item"><div class="fact-label">الجهة القضائية</div><div class="fact-val">هيئة الحماية الأيرلندية</div></div>
+    </div>
+    <p style="color:var(--text2);font-size:14px;line-height:1.9;margin-bottom:16px">
+      في أبريل 2021، كشف باحثو أمن المعلومات عن بيانات 700 مليون مستخدم في LinkedIn — تشمل: الأسماء، العناوين الإلكترونية، أرقام الهواتف، العناوين الجغرافية، الرواتب المُقدَّرة، وتفاصيل العمل. استخدم المهاجمون تقنية "كشط البيانات" (Data Scraping) — أي جمع البيانات المتاحة للعموم بشكل آلي مكثف — بدلاً من اختراق قاعدة بيانات داخلية.
+    </p>
+    <div class="case-timeline">
+      <div class="timeline-item"><div class="tl-date">أبريل 2021</div><div class="tl-text">نشر مجموعة بيانات 500 مليون مستخدم في منتديات القرصنة بسعر 4 دولارات</div></div>
+      <div class="timeline-item"><div class="tl-date">يونيو 2021</div><div class="tl-text">اكتشاف خرق أشمل يطال 700 مليون — 90% من قاعدة المستخدمين</div></div>
+      <div class="timeline-item"><div class="tl-date">يوليو 2021</div><div class="tl-text">بدء تحقيق هيئة حماية البيانات الأيرلندية (DPC) بموجب المادة 60 من GDPR</div></div>
+      <div class="timeline-item"><div class="tl-date">أكتوبر 2024</div><div class="tl-text">فرض غرامة €310 مليون — ثالث أكبر غرامة GDPR في التاريخ</div></div>
+    </div>
+    <div class="legal-outcome">
+      <div class="lo-title">⚖️ الدرس القانوني الأساسي</div>
+      <div class="lo-text">
+        <strong>السؤال المحوري:</strong> هل يُعدّ كشط البيانات المتاحة للعموم انتهاكاً للقانون؟<br>
+        الإجابة: <strong>نعم</strong> — حتى البيانات "المتاحة للعموم" محمية إذا كان الشخص لم يوافق على معالجتها بهذا النطاق. مبدأ "الحد الأدنى من البيانات" في GDPR (المادة 5) يعني أن كل معالجة يجب أن تكون ضرورية ومحددة الغرض.
+      </div>
+    </div>
+    <div class="tip">كمحامٍ: عندما تستشيرك شركة حول جمع بيانات منافسيها من الإنترنت — أولى خطواتك هي التحقق من قوانين حماية البيانات المعمول بها، قبل أي خطوة تقنية.</div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">المحامي السيبراني: أدواره ومجالاته</div>
+<div class="three-col">
+  <div class="info-card" style="border-color:rgba(201,168,76,0.3)">
+    <h4>⚔️ المحامي المُدّعي / المدافع</h4>
+    <ul>
+      <li>تمثيل المتهمين في قضايا الجرائم الإلكترونية</li>
+      <li>الطعن في مشروعية الأدلة الرقمية</li>
+      <li>مفاوضة الادعاء في صفقات الاعتراف</li>
+      <li>الدفع بالحصانات والإشكاليات الإجرائية</li>
+    </ul>
+  </div>
+  <div class="info-card" style="border-color:rgba(59,130,246,0.3)">
+    <h4>🏢 مستشار الشركات</h4>
+    <ul>
+      <li>وضع سياسات حماية البيانات</li>
+      <li>التحقق من الامتثال التنظيمي</li>
+      <li>الاستجابة لحوادث الاختراق</li>
+      <li>صياغة عقود الخدمات السحابية</li>
+      <li>إدارة مخاطر الإفصاح القانوني (eDiscovery)</li>
+    </ul>
+  </div>
+  <div class="info-card" style="border-color:rgba(34,197,94,0.3)">
+    <h4>🏛️ محامي الحكومة والتنظيم</h4>
+    <ul>
+      <li>الملاحقة القضائية في جرائم الإنترنت</li>
+      <li>صياغة التشريعات السيبرانية</li>
+      <li>التعاون الدولي في التحقيقات</li>
+      <li>استصدار أوامر المراقبة القانونية</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">سيناريو تطبيقي: يومك الأول في قضية سيبرانية</div>
+<div class="scenario-card">
+  <div class="sc-header">
+    <span class="sc-badge">سيناريو عملي 01</span>
+    <span class="sc-title">موكلك يُتهم بالاختراق — ماذا تفعل؟</span>
+  </div>
+  <div class="sc-body">
+    <div class="sc-situation">
+      <div class="sc-sit-label">الموقف</div>
+      <div class="sc-sit-text">اتصل بك شاب يبلغ 26 عاماً يُدعى أحمد. أُلقي عليه القبض بتهمة اختراق قاعدة بيانات شركة تأمين والنفاذ إلى بيانات 50,000 عميل. الشرطة تحتجز حاسوبه وهاتفه. القضية أمام محكمة الجزاء.</div>
+    </div>
+    <ol class="step-list">
+      <li><strong>المقابلة الاستكشافية الفورية:</strong> اجمع كل التفاصيل — متى بالضبط؟ كيف عرف بالاتهام؟ ماذا قال للشرطة قبل الاستشارة؟ (كل كلمة قالها قد تُستخدم ضده)</li>
+      <li><strong>اطلب قائمة المضبوطات فوراً:</strong> الحاسوب، الهاتف، أجهزة التخزين. راجع أمر الضبط — هل كان محدداً؟ هل تجاوزوا نطاقه؟ (أي تجاوز قد يُسقط الأدلة)</li>
+      <li><strong>تحديد الجهة القضائية والقانون المطبّق:</strong> في أي دولة تقع خوادم الشركة؟ هل للجريمة بُعد دولي؟ هذا يحدد أي قانون يُطبَّق وأي محكمة مختصة</li>
+      <li><strong>استئجر خبيراً تقنياً:</strong> لمراجعة الأدلة الرقمية — هل يُثبت سجل السيرفر (Server Log) أن موكلك هو من نفّذ الاختراق فعلاً؟ هل يمكن أن يكون جهازه مُخترَقاً من شخص آخر؟</li>
+      <li><strong>ابحث في قصد الجاني (Mens Rea):</strong> هل كان يعلم أنه يخترق نظاماً محمياً؟ هل استخدم ثغرة موجودة في قاعدة بيانات مفتوحة بالخطأ؟ (الفارق بين الخطأ والقصد الجنائي حاسم)</li>
+      <li><strong>ادرس إمكانية التسوية:</strong> هل يوجد برنامج للإبلاغ عن الثغرات (Bug Bounty)؟ هل يمكن تحويل القضية من جنائية إلى مدنية؟ هل الادعاء مستعد لصفقة؟</li>
+    </ol>
+  </div>
+</div>
+</div>
+`,
+  quiz:{
+    q:"في قضية LinkedIn، استخدم المهاجمون تقنية 'Data Scraping' لبيانات متاحة للعموم. ما الأساس القانوني الذي استندت إليه هيئة الحماية الأيرلندية لفرض الغرامة؟",
+    opts:["البيانات كانت سرية وغير متاحة أصلاً","انتهاك مبدأ الحد الأدنى من البيانات والغرض المحدد في GDPR","LinkedIn لم تُخطر المستخدمين بوجود الخرق","المهاجمون اخترقوا قاعدة بيانات داخلية سرية"],
+    ans:1,
+    explain:"الإجابة الصحيحة هي انتهاك مبدأ الحد الأدنى من البيانات (Data Minimization) والغرض المحدد (Purpose Limitation) في المادة 5 من GDPR. حتى البيانات 'المتاحة للعموم' محمية — الأشخاص وافقوا على عرضها في سياق محدد (LinkedIn المهني)، لا على معالجتها وجمعها بنطاق واسع لأغراض أخرى. LinkedIn أُدينت لإخفاقها في منع هذا الجمع الجماعي غير المشروع."
+  }
+},
+
+{
+  title:"الأطر الدولية والمعاهدات",
+  sub:"بودابست · GDPR · ISO · معايير دولية",
+  icon:"🌍",
+  content:`
+<div class="mod-header">
+  <div class="mod-tag">الوحدة 02 · الأطر الدولية</div>
+  <h2 class="mod-title">الأطر الدولية والمعاهدات السيبرانية</h2>
+  <p class="mod-desc">القانون السيبراني لا يعرف حدوداً — لهذا يجب أن تعرف الأطر الدولية التي تحكم التعاون القضائي والتحقيقات العابرة للحدود. هذه المعاهدات هي سلاحك في القضايا الدولية.</p>
+</div>
+
+<div class="section">
+<div class="section-title">اتفاقية بودابست — العمود الفقري للتعاون الدولي</div>
+<div class="info-card">
+  <h4>🏛️ Convention on Cybercrime (Budapest, 2001)</h4>
+  <p style="color:var(--text2);line-height:1.9;margin-bottom:12px">أول وأهم معاهدة دولية متخصصة في الجرائم الإلكترونية. وُقِّعت في 23 نوفمبر 2001 في المجر، ودخلت حيز التنفيذ عام 2004. حتى 2024، انضمت إليها 68 دولة كطرف كامل، و27 دولة كمراقبة.</p>
+  <p style="color:var(--text2);line-height:1.9"><strong style="color:var(--text)">لماذا تهمك كمحامٍ؟</strong> لأنها تُوجِب على الدول الموقعة التعاون في التحقيقات الجنائية الإلكترونية — يعني: عندما يفرّ مجرم إلكتروني إلى دولة موقعة، يمكن طلب تسليمه أو الحصول على الأدلة الرقمية من خوادمها.</p>
+</div>
+
+<div class="comp-table-wrap" style="overflow-x:auto">
+<table class="comp-table">
+<tr>
+  <th>المحور</th><th>ما تُلزم به الاتفاقية</th><th>أهميتها للمحامي</th>
+</tr>
+<tr>
+  <td>التجريم</td>
+  <td>الدخول غير المصرح، اعتراض البيانات، تزوير الحاسوب، الاحتيال الإلكتروني، المواد الإباحية للأطفال</td>
+  <td>معرفة ما يُعدّ جريمة في القانون الدولي (ولو لم يُجرَّم داخلياً بعد)</td>
+</tr>
+<tr>
+  <td>الإجراءات</td>
+  <td>حفظ البيانات السريع، الكشف عن بيانات المشتركين، اعتراض الاتصالات بأمر قضائي</td>
+  <td>كيفية استصدار أوامر الحصول على الأدلة الرقمية من الخارج</td>
+</tr>
+<tr>
+  <td>التعاون الدولي</td>
+  <td>التسليم، المساعدة القانونية المتبادلة (MLA)، شبكة 24/7</td>
+  <td>آلية التواصل مع الشرطة الدولية للحصول على أدلة</td>
+</tr>
+<tr>
+  <td>السلطة القضائية</td>
+  <td>تسري إذا نُفِّذت الجريمة في أراضي الدولة أو على سفنها أو بواسطة مواطنيها</td>
+  <td>معرفة أي دولة "مختصة" وأيها سيتولى الملاحقة</td>
+</tr>
+</table>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">القضية التأسيسية: Schrems II — انهيار درع الخصوصية</div>
+<div class="case-card">
+  <div class="case-header">
+    <div class="case-icon">🇪🇺</div>
+    <div class="case-meta">
+      <div class="case-title">Data Protection Commissioner v. Facebook Ireland / Schrems II</div>
+      <div class="case-subtitle">محكمة العدل الأوروبية · القضية C-311/18 · يوليو 2020</div>
+    </div>
+  </div>
+  <div class="case-body">
+    <div class="case-facts">
+      <div class="fact-item"><div class="fact-label">الحكم</div><div class="fact-val">إبطال الاتفاقية</div></div>
+      <div class="fact-item"><div class="fact-label">تأثير الشركات</div><div class="fact-val">5,300+ شركة</div></div>
+      <div class="fact-item"><div class="fact-label">قيمة التجارة</div><div class="fact-val">$7.1 تريليون/سنة</div></div>
+      <div class="fact-item"><div class="fact-label">المُقرِّع الأول</div><div class="fact-val">ماكسيميليان شريمس</div></div>
+    </div>
+
+    <div style="color:var(--text2);font-size:14px;line-height:1.9;margin-bottom:16px">
+      <strong style="color:var(--text)">الخلفية:</strong> ماكسيميليان شريمس، محامٍ نمساوي متخصص في الخصوصية، قدّم شكوى عام 2013 بعد كشف ادوارد سنودن عن برنامج المراقبة الجماعية الأمريكي PRISM. كانت Facebook تنقل بيانات المستخدمين الأوروبيين إلى أمريكا بموجب "درع الخصوصية" (Privacy Shield) — اتفاقية بين الاتحاد الأوروبي وأمريكا.
+    </div>
+    <div class="case-timeline">
+      <div class="timeline-item"><div class="tl-date">يونيو 2013</div><div class="tl-text">كشوفات سنودن — PRISM يتيح لـ NSA الوصول إلى بيانات مستخدمي Facebook وGoogle وMicrosoft</div></div>
+      <div class="timeline-item"><div class="tl-date">أكتوبر 2015</div><div class="tl-text">محكمة العدل الأوروبية تُبطل اتفاقية Safe Harbor في "Schrems I"</div></div>
+      <div class="timeline-item"><div class="tl-date">يوليو 2016</div><div class="tl-text">Privacy Shield يحل محل Safe Harbor — شريمس يُقرِّع من جديد</div></div>
+      <div class="timeline-item"><div class="tl-date">يوليو 2020</div><div class="tl-text">حكم Schrems II: إبطال Privacy Shield كلياً — الحماية الأمريكية غير كافية أمام صلاحيات المراقبة</div></div>
+      <div class="timeline-item"><div class="tl-date">يوليو 2023</div><div class="tl-text">EU-US Data Privacy Framework الجديد — لكن شريمس يُهدد بـ Schrems III</div></div>
+    </div>
+    <div class="legal-outcome">
+      <div class="lo-title">⚖️ التداعيات القانونية على مستوى العالم</div>
+      <div class="lo-text">
+        كل شركة تنقل بيانات من أوروبا إلى أمريكا أصبحت في خطر. بديلان فقط: إما <strong>البنود التعاقدية القياسية (SCCs)</strong> مع ضمانات إضافية، أو <strong>استضافة البيانات محلياً</strong>. تكلفة الامتثال على الشركات الأوروبية تجاوزت مليارات الدولارات.
+      </div>
+    </div>
+    <div class="tip">كمستشار شركات: إذا كانت شركتك تستخدم خدمات Google Workspace أو Microsoft 365 أو Salesforce — فأنت في نطاق هذا الحكم. يجب مراجعة اتفاقيات معالجة البيانات (DPA) ومطابقتها مع متطلبات المادة 46 من GDPR.</div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">اللائحة الأوروبية لحماية البيانات GDPR — الأقوى في العالم</div>
+<div class="info-card">
+  <h4>General Data Protection Regulation — 2018</h4>
+  <p style="color:var(--text2);line-height:1.9;margin-bottom:16px">تُطبَّق على كل شركة في العالم تعالج بيانات مواطنين أوروبيين — بصرف النظر عن موقعها. شركة لبنانية أو سعودية تبيع لمستخدمين في أوروبا: تخضع لـ GDPR.</p>
+  <div class="penalty-box">
+    <div class="pen-item"><div class="pen-crime">انتهاك الأمان (المادة 83/4)</div><div class="pen-sentence">€10 مليون</div><div class="pen-fine">أو 2% من المبيعات العالمية</div></div>
+    <div class="pen-item"><div class="pen-crime">انتهاك المبادئ الجوهرية (المادة 83/5)</div><div class="pen-sentence">€20 مليون</div><div class="pen-fine">أو 4% من المبيعات العالمية</div></div>
+    <div class="pen-item"><div class="pen-crime">LinkedIn (2024)</div><div class="pen-sentence">€310 مليون</div><div class="pen-fine">ثالث أكبر غرامة</div></div>
+    <div class="pen-item"><div class="pen-crime">Meta (2023)</div><div class="pen-sentence">€1.2 مليار</div><div class="pen-fine">أكبر غرامة في التاريخ</div></div>
+  </div>
+</div>
+
+<div class="highlight-box">
+  <div class="hb-title">📋 حقوق المواطن بموجب GDPR — يجب أن تحفظها عن ظهر قلب</div>
+  <div class="hb-body">
+    <span class="law-ref">المادة 15</span> <strong>حق الوصول:</strong> الشخص يحق له الاطلاع على كل بياناته المعالَجة &nbsp;
+    <span class="law-ref">المادة 16</span> <strong>حق التصحيح:</strong> تصحيح البيانات الخاطئة &nbsp;
+    <span class="law-ref">المادة 17</span> <strong>حق النسيان (الحذف):</strong> طلب محو البيانات &nbsp;
+    <span class="law-ref">المادة 18</span> <strong>حق تقييد المعالجة:</strong> تجميد المعالجة ريثما يُحسم النزاع &nbsp;
+    <span class="law-ref">المادة 20</span> <strong>حق نقل البيانات:</strong> الحصول على بياناته بصيغة قابلة للقراءة الآلية &nbsp;
+    <span class="law-ref">المادة 21</span> <strong>حق الاعتراض:</strong> رفض المعالجة للتسويق المباشر &nbsp;
+    <span class="law-ref">المادة 22</span> <strong>حق رفض القرار الآلي:</strong> رفض القرارات المبنية كلياً على الذكاء الاصطناعي
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">سيناريو دولي متقدم: جريمة متعددة الولايات القضائية</div>
+<div class="scenario-card">
+  <div class="sc-header">
+    <span class="sc-badge">سيناريو دولي</span>
+    <span class="sc-title">محامي شركة أوروبية تعرضت لاختراق بواسطة مجموعة روسية</span>
+  </div>
+  <div class="sc-body">
+    <div class="sc-situation">
+      <div class="sc-sit-label">الموقف</div>
+      <div class="sc-sit-text">شركة فرنسية متوسطة (500 موظف) تُوظِّفك لإدارة الاستجابة القانونية لخرق بيانات. الهجوم نُفِّذ عبر خوادم في هولندا، من مجموعة يُرجَّح تمركزها في روسيا، وأفادت البيانات المسروقة عن بيع في منتديات في دول خليجية.</div>
+    </div>
+    <ol class="step-list">
+      <li><strong>ساعة الصفر — الإخطار الإلزامي:</strong> بموجب المادة 33 GDPR، لديك <strong>72 ساعة فقط</strong> لإخطار هيئة حماية البيانات الفرنسية (CNIL). هذا غير قابل للتفاوض. التأخير يُضاعف الغرامة.</li>
+      <li><strong>تحديد الولاية القضائية:</strong> فرنسا (مقر الشركة)، هولندا (الخوادم)، روسيا (الفاعل؟). فرنسا هي السلطة الرئيسية بموجب مبدأ "One-Stop-Shop" في GDPR.</li>
+      <li><strong>تفعيل آلية MLA — المساعدة القانونية المتبادلة:</strong> بموجب اتفاقية بودابست، طلب رسمي من الشرطة الفرنسية إلى نظيرتها الهولندية للحصول على سجلات الخوادم قبل أن تُحذف (المادة 29 من الاتفاقية تُلزم بالحفظ الفوري).</li>
+      <li><strong>تقييم إخطار الأفراد (المادة 34 GDPR):</strong> إذا كان الخرق قد يُسبب ضرراً جسيماً للأفراد — يجب إخطارهم مباشرة. ضرر جسيم = سرقة الهوية، الضرر المالي، التمييز.</li>
+      <li><strong>توثيق كل خطوة:</strong> المادة 5(2) GDPR مبدأ "المساءلة" — يجب أن تستطيع إثبات كل قرار اتخذته وسببه. وثّق، وثّق، وثّق.</li>
+    </ol>
+    <div class="doc-box">
+إشعار خرق بيانات رسمي
+─────────────────────────────
+إلى: Autorité CNIL الفرنسية
+التاريخ: [تاريخ الإشعار في غضون 72 ساعة]
+رقم المرجع: [رقم داخلي]
+
+طبيعة الخرق: وصول غير مصرح به إلى قاعدة بيانات العملاء
+التاريخ المُكتشَف: [التاريخ والوقت]
+الفئات المتضررة: بيانات العملاء (الاسم، البريد، الهاتف)
+العدد التقريبي للمتضررين: [العدد]
+التداعيات المحتملة: سرقة الهوية، الاحتيال المالي
+الإجراءات المتخذة: [قطع الوصول، استعادة النسخ الاحتياطية، التحقيق الجنائي]
+جهة التواصل: [المحامي / مسؤول حماية البيانات DPO]
+    </div>
+  </div>
+</div>
+</div>
+`,
+  quiz:{
+    q:"أبطلت محكمة العدل الأوروبية في حكم Schrems II اتفاقية Privacy Shield. ما السبب القانوني الرئيسي لهذا الإبطال؟",
+    opts:["فشل تقني في بنية البروتوكول الإلكتروني للاتفاقية","صلاحيات المراقبة الأمريكية (كـ FISA 702) تتعارض مع حق الخصوصية الأساسي في الاتحاد الأوروبي","Facebook دفعت رشاوى للحصول على الاتفاقية","الاتفاقية تجاوزت صلاحيات المفوضية الأوروبية"],
+    ans:1,
+    explain:"الأساس القانوني للإبطال: قانون المراقبة الأمريكي (FISA Section 702 وEO 12333) يتيح للأجهزة الاستخباراتية الوصول لبيانات غير الأمريكيين دون رقابة قضائية مستقلة، مما يتعارض مع المادة 47 من ميثاق الحقوق الأساسية الأوروبي (حق الانتصاف الفعّال). المحكمة قضت أن المواطن الأوروبي لا يملك حق التقاضي الفعلي أمام المحاكم الأمريكية."
+  }
+},
+
+{
+  title:"التشريعات العربية والإقليمية",
+  sub:"لبنان · السعودية · الإمارات · مصر · الأردن",
+  icon:"🌙",
+  content:`
+<div class="mod-header">
+  <div class="mod-tag">الوحدة 03 · القانون العربي</div>
+  <h2 class="mod-title">التشريعات العربية والإقليمية في الأمن السيبراني</h2>
+  <p class="mod-desc">منطقتنا العربية تمتلك منظومة تشريعية متطورة في مجال الجرائم الإلكترونية، لكنها تتفاوت تفاوتاً كبيراً. معرفة هذه التشريعات بعمق هي ميزتك التنافسية كمحامٍ متخصص في المنطقة.</p>
+</div>
+
+<div class="section">
+<div class="section-title">الخريطة التشريعية للمنطقة العربية</div>
+<div style="overflow-x:auto">
+<table class="comp-table">
+<tr><th>الدولة</th><th>القانون الرئيسي</th><th>سنة الإصدار</th><th>أبرز الجرائم والعقوبات</th><th>الجهة المشرفة</th></tr>
+<tr>
+  <td><strong>🇱🇧 لبنان</strong></td>
+  <td>قانون المعاملات الإلكترونية رقم 81<br><small>+ قانون مكافحة الجرائم المعلوماتية رقم 431 (2002)</small></td>
+  <td>2018 / 2002</td>
+  <td>الوصول غير المصرح: 3 سنوات + 300 مليون ل.ل<br>التشهير الإلكتروني: سنة + غرامة</td>
+  <td>مديرية الجرائم المعلوماتية / قاضي التحقيق</td>
+</tr>
+<tr>
+  <td><strong>🇸🇦 السعودية</strong></td>
+  <td>نظام مكافحة الجرائم المعلوماتية<br><small>المرسوم الملكي م/17 لعام 1428هـ</small></td>
+  <td>2007</td>
+  <td>الدخول غير المصرح: سنة + 5 ملايين ريال<br>المحتوى المسيء للنظام العام: 5 سنوات</td>
+  <td>هيئة الأمن السيبراني الوطنية (NCA)</td>
+</tr>
+<tr>
+  <td><strong>🇦🇪 الإمارات</strong></td>
+  <td>قانون مكافحة الجرائم المعلوماتية<br><small>المرسوم الاتحادي رقم 34 لعام 2021</small></td>
+  <td>2021 (محدَّث)</td>
+  <td>التحرش الإلكتروني: سنتان + 250,000 درهم<br>الاحتيال الإلكتروني: 10 سنوات + 3 ملايين</td>
+  <td>مكتب النيابة العامة / مجلس الأمن السيبراني</td>
+</tr>
+<tr>
+  <td><strong>🇪🇬 مصر</strong></td>
+  <td>قانون مكافحة جرائم تقنية المعلومات<br><small>رقم 175 لسنة 2018</small></td>
+  <td>2018</td>
+  <td>الوصول غير المشروع: سنة + 50,000 ج.م<br>الإرهاب الإلكتروني: يصل للمؤبد</td>
+  <td>النيابة العامة / جهاز تنظيم الاتصالات</td>
+</tr>
+<tr>
+  <td><strong>🇯🇴 الأردن</strong></td>
+  <td>قانون الجرائم الإلكترونية رقم 27 لسنة 2023</td>
+  <td>2023 (أحدث)</td>
+  <td>الاحتيال الإلكتروني: 3 سنوات + 10,000 دينار<br>الإباحية الإلكترونية: 6 أشهر إلى 3 سنوات</td>
+  <td>مديرية الأمن العام / المحكمة المتخصصة</td>
+</tr>
+</table>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">قانون لبنان: دراسة تفصيلية للمحامي اللبناني</div>
+<div class="info-card">
+<h4>القانون رقم 81/2018 — المعاملات الإلكترونية والبيانات</h4>
+<p style="color:var(--text2);line-height:1.9;margin-bottom:16px">
+يُعدّ القانون 81/2018 الإطار الشامل للتجارة الإلكترونية وحماية البيانات في لبنان. استُلهم بشكل كبير من توجيه الاتحاد الأوروبي للتجارة الإلكترونية ومن توصيات الأونسيترال.
+</p>
+<div class="two-col">
+<div>
+<h4 style="color:var(--gold);margin-bottom:8px">📋 الحماية المكفولة</h4>
+<ul style="color:var(--text2);font-size:13px;line-height:1.9;padding-right:16px">
+  <li><span class="law-ref">المادة 48</span> البيانات الشخصية يُحظر معالجتها دون موافقة</li>
+  <li><span class="law-ref">المادة 51</span> بيانات الصحة والدين والمعتقد: "بيانات حساسة" تتطلب حماية مضاعفة</li>
+  <li><span class="law-ref">المادة 65</span> الحق في الوصول لبياناتك لدى أي جهة معالِجة</li>
+  <li><span class="law-ref">المادة 70</span> الحق في التصحيح والحذف</li>
+</ul>
+</div>
+<div>
+<h4 style="color:var(--gold);margin-bottom:8px">⚖️ العقوبات المقررة</h4>
+<ul style="color:var(--text2);font-size:13px;line-height:1.9;padding-right:16px">
+  <li>معالجة البيانات دون موافقة: غرامة تصل لـ 300 مليون ل.ل</li>
+  <li>الإخلال بالسرية: السجن 6 أشهر إلى 3 سنوات</li>
+  <li>التمييز القائم على البيانات: مضاعفة العقوبة</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="case-card">
+  <div class="case-header">
+    <div class="case-icon">🇱🇧</div>
+    <div class="case-meta">
+      <div class="case-title">قضية ابتزاز إلكتروني عابر للحدود: لبنان - الإمارات - السعودية</div>
+      <div class="case-subtitle">قضية افتراضية مُجمَّعة من حالات موثقة — 2022</div>
+    </div>
+  </div>
+  <div class="case-body">
+    <div class="sc-situation" style="background:rgba(255,255,255,0.04);border-radius:10px;padding:16px;margin-bottom:20px;border-right:3px solid var(--gold)">
+      <div class="sc-sit-label" style="font-size:11px;color:var(--gold);font-weight:700;margin-bottom:6px;letter-spacing:1px">الوقائع</div>
+      <div class="sc-sit-text" style="font-size:14px;color:var(--text2);line-height:1.8">مجموعة منظمة تعمل من لبنان اخترقت حسابات مصرفية لمواطنين سعوديين عبر هجمات تصيّد احتيالي (Phishing) متطورة. الجماعة تواصلت مع الضحايا من أرقام إماراتية، وحولت الأموال إلى حسابات في تركيا ثم دبي. إجمالي المسروق: 8 ملايين دولار من 340 ضحية.</div>
+    </div>
+    <div class="case-timeline">
+      <div class="timeline-item"><div class="tl-date">المرحلة 1 — الاستهداف</div><div class="tl-text">رسائل SMS تُحاكي رسائل البنك السعودي الفرنسي — تطلب تحديث بيانات الحساب عبر رابط مزيف</div></div>
+      <div class="timeline-item"><div class="tl-date">المرحلة 2 — السرقة</div><div class="tl-text">بعد الحصول على بيانات الدخول، تحويلات فورية إلى حسابات وسيطة في الإمارات</div></div>
+      <div class="timeline-item"><div class="tl-date">المرحلة 3 — التحقيق</div><div class="tl-text">الإنتربول يُفعِّل شبكة I-24/7 — طلبات رسمية من السعودية إلى لبنان والإمارات وتركيا</div></div>
+      <div class="timeline-item"><div class="tl-date">المرحلة 4 — التوقيف</div><div class="tl-text">توقيف 7 أفراد في لبنان بتهم الاحتيال والغسيل المالي الإلكتروني</div></div>
+    </div>
+    <div class="legal-outcome">
+      <div class="lo-title">⚖️ إشكاليات قانونية حقيقية واجهها المحامون</div>
+      <div class="lo-text">
+        <strong>1. أي قانون يطبَّق؟</strong> الجريمة نُفِّذت من لبنان، ضد سعوديين، باستخدام أرقام إماراتية. المحاكم الثلاث تدّعي الاختصاص.<br>
+        <strong>2. تسليم المتهمين:</strong> لا يوجد اتفاق ثنائي شامل بين لبنان والسعودية — التسليم يتم عبر الجامعة العربية واتفاقية الرياض 1983.<br>
+        <strong>3. استرداد الأموال:</strong> المبالغ المحوّلة لتركيا تخضع لقانون مختلف تماماً — يتطلب دعوى منفصلة.
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">سيناريو: المحامي يدافع عن منشور ثم يعود ويُقاضي</div>
+<div class="scenario-card">
+  <div class="sc-header">
+    <span class="sc-badge">سيناريو تطبيقي 03</span>
+    <span class="sc-title">قضية تشهير عبر السوشيال ميديا — من الدفاع إلى الادعاء</span>
+  </div>
+  <div class="sc-body">
+    <div class="sc-situation">
+      <div class="sc-sit-label">الموقف</div>
+      <div class="sc-sit-text">أ) دفاع: موكلك نشر تغريدات تنتقد شركة بناء بعد تأخر تسليم شقته. الشركة تشكو بتهمة التشهير والمساس بالسمعة التجارية. ب) هجوم: الشركة أرسلت لك رسائل تهديدية خاصة تطالب موكلك بسحب المنشورات أو "ستندم". موكلك يريد ملاحقتها.</div>
+    </div>
+    <ol class="step-list">
+      <li><strong>الدفاع — مبدأ الحرية والحقيقة:</strong> في معظم القوانين العربية، نشر الحقيقة بنية حسنة دفعٌ مقبول للتشهير. وثّق: أدلة التأخير (مراسلات، صور، شهود)، ثم استند لمبدأ "Defamation requires falsity"</li>
+      <li><strong>الدفاع — تمييز النقد من التشهير:</strong> "الشركة تتأخر في التسليم" = رأي يستند لوقائع (مسموح). "الشركة نصابة وتسرق الناس" = ادعاء جنائي دون دليل (خطير)</li>
+      <li><strong>الهجوم — رسائل التهديد دليلٌ:</strong> رسائل "ستندم" قد تُشكّل تهديداً أو إكراهاً بموجب القانون اللبناني — المادة 564 عقوبات. احتفظ بالرسائل وصوِّرها</li>
+      <li><strong>تقديم الشكوى المضادة:</strong> التهديد الإلكتروني جريمة مستقلة. تُقدَّم الشكوى للمديرية العامة لأمن الدولة / مكتب مكافحة الجرائم المعلوماتية</li>
+      <li><strong>المفاوضة كخيار ذهبي:</strong> معظم هذه القضايا تنتهي بتسوية: سحب المنشور مقابل تعجيل التسليم أو تعويض. الهدف الحقيقي لموكلك هو الشقة، ليس المعركة القانونية.</li>
+    </ol>
+  </div>
+</div>
+</div>
+`,
+  quiz:{
+    q:"شركة إماراتية تنقل بيانات عملائها الأوروبيين إلى خوادم في الإمارات. أي قانون يحكم هذا النقل؟",
+    opts:["القانون الإماراتي فقط لأن الخوادم موجودة في الإمارات","GDPR الأوروبي لأن البيانات تخص مواطنين أوروبيين، بغض النظر عن موقع الشركة","لا قانون يسري لأن الإمارات دولة مستقلة","اتفاقية بودابست لأنها تُنظِّم نقل البيانات الدولي"],
+    ans:1,
+    explain:"GDPR يطبَّق على أساس 'معيار الهدف' — أي شركة في العالم تعالج بيانات مواطنين أوروبيين تخضع له، بغض النظر عن مكان تأسيسها أو مكان خوادمها (المادة 3). النقل إلى دول خارج الاتحاد الأوروبي يتطلب ضمانات إضافية بموجب المواد 44-49، كالبنود التعاقدية القياسية (SCCs) أو قرار بالكفاية (Adequacy Decision)."
+  }
+},
+
+{
+  title:"أنواع الجرائم الإلكترونية",
+  sub:"الاختراق · الاحتيال · الفدية · التنمر",
+  icon:"🔓",
+  content:`
+<div class="mod-header">
+  <div class="mod-tag">الوحدة 04 · الجرائم الإلكترونية</div>
+  <h2 class="mod-title">تشريح الجرائم الإلكترونية — كما يراها المحامي</h2>
+  <p class="mod-desc">لتترافع في قضية جرائم إلكترونية، يجب أن تفهم طبيعة كل جريمة من الداخل. ليس لتصبح قرصاناً، بل لأن كل عنصر تقني يقابله عنصر قانوني في جريمة الاتهام.</p>
+</div>
+
+<div class="section">
+<div class="section-title">خريطة الجرائم الإلكترونية الشاملة</div>
+<div style="overflow-x:auto">
+<table class="comp-table">
+<tr><th>الجريمة</th><th>التعريف القانوني</th><th>الأدلة المطلوبة</th><th>العقوبة النموذجية</th></tr>
+<tr>
+  <td><strong>الاختراق (Hacking)</strong></td>
+  <td>الدخول المتعمد لنظام معلومات دون تفويض أو تجاوز التفويض المعطى</td>
+  <td>سجلات الخادم، الحزم الشبكية، أدوات الاختراق المستخدمة</td>
+  <td>1-7 سنوات حسب الدولة والضرر</td>
+</tr>
+<tr>
+  <td><strong>برامج الفدية (Ransomware)</strong></td>
+  <td>تشفير بيانات الضحية وطلب فدية لفك التشفير — جريمة ابتزاز + تلف الأنظمة</td>
+  <td>عينة البرمجية الخبيثة، رسائل الفدية، عناوين المحافظ المشفرة</td>
+  <td>5-15 سنة (إرهاب إذا استهدف البنية التحتية)</td>
+</tr>
+<tr>
+  <td><strong>التصيد الاحتيالي (Phishing)</strong></td>
+  <td>انتحال صفة جهة موثوقة للحصول على بيانات حساسة</td>
+  <td>الرسالة الأصلية، الموقع المزيف، سجلات الوصول</td>
+  <td>2-5 سنوات + غرامة تعادل المبلغ المسروق</td>
+</tr>
+<tr>
+  <td><strong>التنمر الإلكتروني</strong></td>
+  <td>الإيذاء المتكرر والمتعمد عبر الفضاء الإلكتروني</td>
+  <td>لقطات الشاشة، سجلات الرسائل، شهادة الضحية + خبير نفسي</td>
+  <td>6 أشهر - 3 سنوات (تشديد إذا ضحية قاصر)</td>
+</tr>
+<tr>
+  <td><strong>الاحتيال الإلكتروني</strong></td>
+  <td>الغش والخداع بوسائل إلكترونية لتحقيق مكسب غير مشروع</td>
+  <td>سجلات التحويل، المراسلات، الإثراء غير المشروع</td>
+  <td>3-10 سنوات + رد المبالغ المسروقة</td>
+</tr>
+<tr>
+  <td><strong>الإرهاب السيبراني</strong></td>
+  <td>استخدام الفضاء الإلكتروني لأغراض إرهابية أو استهداف البنية التحتية الحيوية</td>
+  <td>الأدلة الرقمية + التنسيق مع الأجهزة الأمنية</td>
+  <td>المؤبد أو الإعدام (بعض الدول)</td>
+</tr>
+</table>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">قضية WannaCry — برنامج الفدية الأكثر تدميراً في التاريخ</div>
+<div class="case-card">
+  <div class="case-header">
+    <div class="case-icon">💀</div>
+    <div class="case-meta">
+      <div class="case-title">هجوم WannaCry العالمي — مايو 2017</div>
+      <div class="case-subtitle">150 دولة · 300,000 جهاز · خسائر تجاوزت $4 مليار</div>
+    </div>
+  </div>
+  <div class="case-body">
+    <div class="case-facts">
+      <div class="fact-item"><div class="fact-label">الدول المستهدفة</div><div class="fact-val">150 دولة</div></div>
+      <div class="fact-item"><div class="fact-label">الأجهزة المصابة</div><div class="fact-val">300,000+</div></div>
+      <div class="fact-item"><div class="fact-label">الخسائر</div><div class="fact-val">$4+ مليار</div></div>
+      <div class="fact-item"><div class="fact-label">المنفذ</div><div class="fact-val">كوريا الشمالية*</div></div>
+    </div>
+    <div style="color:var(--text2);font-size:14px;line-height:1.9;margin-bottom:16px">
+      <strong style="color:var(--text)">المنهجية:</strong> استُخدمت ثغرة EternalBlue المُسرَّبة من وكالة الاستخبارات الأمريكية (NSA) لاختراق أنظمة Windows القديمة. الفيروس انتشر ذاتياً دون أي تدخل بشري، مشفِّراً الملفات ومطالباً بفدية 300-600 دولار بالبيتكوين.
+    </div>
+    <div class="case-timeline">
+      <div class="timeline-item"><div class="tl-date">12 مايو 2017 — 07:44 بتوقيت المحيط الهادئ</div><div class="tl-text">أول إصابة موثقة — الانتشار بدأ في آسيا ثم أوروبا</div></div>
+      <div class="timeline-item"><div class="tl-date">الساعات الأولى</div><div class="tl-text">المستشفيات البريطانية (NHS) تتوقف عن قبول المرضى — حياة بشر في خطر مباشر</div></div>
+      <div class="timeline-item"><div class="tl-date">12 مايو — المساء</div><div class="tl-text">باحث 22 عاماً "MalwareTech" يكتشف مفتاح الإيقاف (Kill Switch) عبر تسجيل نطاق بـ 10 دولارات</div></div>
+      <div class="timeline-item"><div class="tl-date">ديسمبر 2017</div><div class="tl-text">الحكومة الأمريكية والمملكة المتحدة وأستراليا يُحمِّلون كوريا الشمالية (مجموعة Lazarus) المسؤولية</div></div>
+    </div>
+    <div class="legal-outcome">
+      <div class="lo-title">⚖️ الأسئلة القانونية التي أثارتها القضية</div>
+      <div class="lo-text">
+        <strong>1. مسؤولية NSA:</strong> هل الحكومة الأمريكية مسؤولة عن تطوير وعدم تأمين ثغرة EternalBlue التي استُخدمت في الهجوم؟ الإجابة القانونية: لا حتى الآن — مبدأ "Act of State" يحمي الحكومات من الدعاوى الأجنبية.<br>
+        <strong>2. مسؤولية Microsoft:</strong> هل Microsoft مسؤولة عن أنظمة Windows XP القديمة التي أوقفت دعمها؟ Microsoft أصدرت Patch طارئاً، لكن النقاش قانونياً لا يزال مفتوحاً.<br>
+        <strong>3. دفع الفدية:</strong> هل يجوز قانوناً دفع الفدية لمجموعة مدرجة على قوائم العقوبات؟ في أمريكا: قد يُعرِّضك لانتهاك OFAC (مكتب مراقبة الأصول الأجنبية).
+      </div>
+    </div>
+    <div class="warn">إذا جاءك عميل تعرض لهجوم فدية ويريد الدفع — أولاً تحقق هل المجموعة الهاجمة مدرجة على قوائم العقوبات الدولية. الدفع لمجموعة مُقيَّدة قد يُجرَّم بشكل مستقل!</div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">سيناريو: محامي شركة تعرضت لبرنامج فدية</div>
+<div class="scenario-card">
+  <div class="sc-header">
+    <span class="sc-badge">أزمة وقت حقيقية</span>
+    <span class="sc-title">شركة كبرى: اختيار بين الدفع والإفصاح</span>
+  </div>
+  <div class="sc-body">
+    <div class="sc-situation">
+      <div class="sc-sit-label">الموقف — الساعة 2:00 صباحاً</div>
+      <div class="sc-sit-text">شركة مصنعية (موكلتك) اكتشفت أن أنظمتها مشفَّرة بالكامل. رسالة تطلب فدية 2 مليون دولار بيتكوين خلال 72 ساعة. الشركة تعمل مع مستشفيات وتُشغِّل أنظمة حيوية. لديك قائمة الطوارئ.</div>
+    </div>
+    <ol class="step-list">
+      <li><strong>الساعة 0-1: قطع الانتشار — لا تلمس شيئاً:</strong> أخبر فريق تقنية المعلومات: عزل الأنظمة المصابة فوراً. لا تحاول فك التشفير بنفسك — قد تُتلف الأدلة. وثّق كل شيء بالصور والفيديو قبل أي تدخل.</li>
+      <li><strong>الساعة 1-6: استدعِ فريق الاستجابة للحوادث (DFIR):</strong> شركات متخصصة كـ Mandiant أو CrowdStrike. هم يُحددون: نوع الفيروس، مجموعة الهجوم، هل يوجد مفتاح مجاني متاح، نطاق التسريب.</li>
+      <li><strong>تحديد الالتزامات القانونية — الإخطار الإلزامي:</strong> هل تعمل في قطاع يخضع للتنظيم؟ المصارف: إخطار مصرف لبنان/البنك المركزي. الصحة: إخطار وزارة الصحة فوراً. مواطنون أوروبيون: 72 ساعة GDPR.</li>
+      <li><strong>تقييم خيار الدفع — 5 أسئلة قانونية:</strong> (أ) هل المجموعة مُقيَّدة دولياً؟ (ب) هل القانون المحلي يُجرِّم الدفع؟ (ج) هل يضمن الدفع استعادة البيانات؟ (د) هل يُشجع هجمات مستقبلية؟ (هـ) ماذا ستقول لمجلس الإدارة ومساهميك؟</li>
+      <li><strong>التفاوض كآخر خيار:</strong> شركات متخصصة في تفاوض الفدية موجودة فعلاً. يمكن خفض المبلغ بنسبة 50-80% في بعض الحالات. لكن لا تفعل ذلك مباشرة — أنت المحامي، لا تتورط في التفاوض المالي مباشرة.</li>
+    </ol>
+  </div>
+</div>
+</div>
+`,
+  quiz:{
+    q:"في قضية WannaCry، اكتشفت أن عميلك يريد دفع الفدية لاسترداد بياناته. ما أول خطوة قانونية يجب القيام بها قبل السماح بالدفع؟",
+    opts:["التفاوض على خفض مبلغ الفدية لأقل من مليون دولار","التحقق من أن مجموعة الهجوم ليست مدرجة على قوائم العقوبات الدولية (OFAC وسواها)","استشارة خبير تقنية المعلومات لضمان نجاح فك التشفير بعد الدفع","تقديم بلاغ جنائي لأن الدفع يُشجع مزيداً من الهجمات"],
+    ans:1,
+    explain:"التحقق من قوائم العقوبات أمر قانوني إلزامي قبل أي دفع. في الولايات المتحدة، مكتب OFAC يُطبق عقوبات على الدفع لمجموعات مُقيَّدة مثل Lazarus Group الكورية الشمالية — وهذا قد يُجرَّم الشركة بمعزل عن الهجوم. أولاً حدد المهاجم، ثم قيّم شرعية الدفع. بعدها تأتي الإشعارات القانونية، ثم الخيار بين الدفع أو المقاومة."
+  }
+},
+
+{
+  title:"حماية البيانات والخصوصية",
+  sub:"GDPR عمقياً · CCPA · معايير ISO",
+  icon:"🔐",
+  content:`
+<div class="mod-header">
+  <div class="mod-tag">الوحدة 05 · حماية البيانات</div>
+  <h2 class="mod-title">حماية البيانات والخصوصية الرقمية</h2>
+  <p class="mod-desc">قضايا حماية البيانات هي الأسرع نمواً في القانون السيبراني. كل شركة، كل تطبيق، كل موقع ويب — يجب أن يمتثل لمنظومة معقدة من القواعد. هذا يعني فرصاً هائلة للمحامي المتخصص.</p>
+</div>
+
+<div class="section">
+<div class="section-title">قضية Cambridge Analytica — حين تُصبح البيانات سلاحاً سياسياً</div>
+<div class="case-card">
+  <div class="case-header">
+    <div class="case-icon">📊</div>
+    <div class="case-meta">
+      <div class="case-title">Facebook / Cambridge Analytica Scandal</div>
+      <div class="case-subtitle">2018 — 87 مليون مستخدم · $5 مليار غرامة FTC · نهاية Cambridge Analytica</div>
+    </div>
+  </div>
+  <div class="case-body">
+    <div class="case-facts">
+      <div class="fact-item"><div class="fact-label">المستخدمون المتضررون</div><div class="fact-val">87 مليون</div></div>
+      <div class="fact-item"><div class="fact-label">غرامة FTC</div><div class="fact-val">$5 مليار</div></div>
+      <div class="fact-item"><div class="fact-label">غرامة المملكة المتحدة</div><div class="fact-val">£500,000</div></div>
+      <div class="fact-item"><div class="fact-label">مصير الشركة</div><div class="fact-val">إفلاس 2018</div></div>
+    </div>
+
+    <p style="color:var(--text2);font-size:14px;line-height:1.9;margin-bottom:16px">
+      <strong style="color:var(--text)">كيف حدث ذلك؟</strong> عالم البيانات Aleksandr Kogan طوّر تطبيق شخصية على Facebook ("thisisyourdigitallife") — استخدمه 270,000 شخص طوعاً. لكن الثغرة في سياسة Facebook وقتها سمحت بجمع بيانات <em>أصدقاء</em> هؤلاء المستخدمين دون علمهم — فأصبح لدى Kogan بيانات 87 مليون شخص. ثم باعها لـ Cambridge Analytica التي وظّفتها لبناء نماذج تنبؤية للتصويت في الانتخابات الأمريكية 2016 والاستفتاء البريطاني Brexit.
+    </p>
+    <div class="case-timeline">
+      <div class="timeline-item"><div class="tl-date">2013-2015</div><div class="tl-text">Kogan يجمع البيانات عبر التطبيق — Facebook كانت تعلم وتسمح</div></div>
+      <div class="timeline-item"><div class="tl-date">مارس 2018</div><div class="tl-text">The Guardian وNYT وChannel 4 تنشر التحقيق — انهيار سهم Facebook 10%</div></div>
+      <div class="timeline-item"><div class="tl-date">أبريل 2018</div><div class="tl-text">زوكربيرغ أمام الكونغرس — "Senator, we run ads"</div></div>
+      <div class="timeline-item"><div class="tl-date">يوليو 2019</div><div class="tl-text">FTC تفرض غرامة $5 مليار — أضخم غرامة في تاريخها</div></div>
+    </div>
+    <div class="two-col">
+      <div class="legal-outcome">
+        <div class="lo-title">⚖️ انتهاكات قانون الخصوصية</div>
+        <div class="lo-text">
+          ١. <strong>جمع البيانات دون موافقة صريحة</strong> — المستخدمون لم يوافقوا على جمع بياناتهم عبر أصدقائهم.<br>
+          ٢. <strong>بيع البيانات لطرف ثالث</strong> — انتهاك مباشر لقواعد Facebook وقانون الخصوصية.<br>
+          ٣. <strong>استخدام البيانات لغرض مختلف</strong> — انتهاك Purpose Limitation.
+        </div>
+      </div>
+      <div class="highlight-box" style="margin:0">
+        <div class="hb-title">💡 ما تعلّمه المحامون</div>
+        <div class="hb-body">
+          تحديد مسؤولية "المعالج" و"المتحكم" أصبح أولوية. Facebook كانت المتحكم (Controller) — مسؤولة عن اختيار Kogan وإعطائه الوصول. Kogan والـ Cambridge Analytica كانا معالجَين (Processors) — مسؤولان عن سوء الاستخدام. المادة 26 GDPR تُوجب عقداً صريحاً بين المتحكم والمعالج.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">هيكل الامتثال لحماية البيانات — خطوة بخطوة</div>
+<div class="scenario-card">
+  <div class="sc-header">
+    <span class="sc-badge">دليل عملي</span>
+    <span class="sc-title">كيف تُؤهِّل شركتك للامتثال لـ GDPR كمستشار قانوني</span>
+  </div>
+  <div class="sc-body">
+    <ol class="step-list">
+      <li><strong>تدقيق البيانات (Data Audit):</strong> اجمع قائمة شاملة بكل البيانات التي تجمعها الشركة: من أين؟ لماذا؟ أين تُخزَّن؟ من يصل إليها؟ كم تبقى؟ — هذه "خريطة البيانات" أساس الامتثال</li>
+      <li><strong>تحديد الأساس القانوني لكل معالجة:</strong> كل عملية معالجة بيانات تحتاج أساساً قانونياً — الموافقة (Consent) أو العقد أو الالتزام القانوني أو المصلحة المشروعة. وثّق هذا التحديد رسمياً</li>
+      <li><strong>مراجعة نماذج الموافقة:</strong> هل طلبات الموافقة واضحة؟ مفردة لكل غرض؟ قابلة للسحب؟ لا تقبل نماذج "بالموافقة على الكل توافق على الكل"</li>
+      <li><strong>تعيين مسؤول حماية البيانات (DPO):</strong> إلزامي لمعالجي البيانات الحساسة أو البيانات بنطاق واسع. يمكن أن يكون خارجياً (مزوداً كالمحامي). دوره الاستشارة والرقابة، لا المسؤولية القانونية المباشرة</li>
+      <li><strong>إجراءات الاستجابة لطلبات الأفراد (DSARs):</strong> وضع إجراءات واضحة للرد على طلبات الوصول والحذف والتصحيح في مدة 30 يوماً. كل تأخير قد يُشكّل انتهاكاً</li>
+      <li><strong>خطة الاستجابة للخروقات:</strong> من يُخطر من؟ في أي وقت؟ ما البيانات التي تُبلَّغ عنها؟ اختبر الخطة سنوياً (Tabletop Exercise)</li>
+    </ol>
+    <div class="doc-box">
+سياسة حماية البيانات — نموذج مبسط
+─────────────────────────────────────
+نحن [اسم الشركة] نلتزم بحماية بياناتك الشخصية.
+
+البيانات التي نجمعها: الاسم، البريد، رقم الهاتف، بيانات التصفح
+أساس المعالجة: الموافقة الصريحة / تنفيذ العقد
+مدة الاحتفاظ: [X] سنوات من تاريخ آخر تعامل
+حقوقك: الوصول / التصحيح / الحذف / الاعتراض
+
+جهة التواصل: [DPO أو محامي الشركة]
+التاريخ: [تاريخ آخر مراجعة]
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">البيانات الحساسة — درجة حماية مضاعفة</div>
+<div class="info-card">
+<h4>ما الذي يُعدّ "بيانات حساسة" في القانون؟</h4>
+<p style="color:var(--text2);line-height:1.9;margin-bottom:12px">البيانات الحساسة تستوجب حماية مضاعفة لأنها إذا سُرِّبت قد تُسبب ضرراً خاصاً للأفراد (التمييز، العنف، الابتزاز).</p>
+<div class="three-col">
+  <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.15);border-radius:10px;padding:16px">
+    <h4 style="color:#f87171;font-size:13px;margin-bottom:8px">🔴 بيانات حساسة بموجب GDPR (المادة 9)</h4>
+    <ul style="color:var(--text2);font-size:12px;line-height:1.9;padding-right:16px">
+      <li>الأصل العرقي أو الإثني</li>
+      <li>الآراء السياسية</li>
+      <li>المعتقدات الدينية أو الفلسفية</li>
+      <li>البيانات البيومترية (بصمة الإصبع، الوجه)</li>
+      <li>البيانات الصحية</li>
+      <li>التوجه الجنسي</li>
+    </ul>
+  </div>
+  <div style="background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.15);border-radius:10px;padding:16px">
+    <h4 style="color:#fb923c;font-size:13px;margin-bottom:8px">🟠 مثال تطبيقي — تطبيق صحة</h4>
+    <p style="color:var(--text2);font-size:12px;line-height:1.8">تطبيق يتتبع الدورة الشهرية للنساء يجمع بيانات صحية حساسة. بعد إلغاء Roe v. Wade في أمريكا، خشيت النساء من أن تُستخدم هذه البيانات لملاحقتهن قضائياً. تطبيق Flo ادّعى الخصوصية لكن كان يشارك البيانات مع Facebook — غرامة FTC عام 2021.</p>
+  </div>
+  <div style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.15);border-radius:10px;padding:16px">
+    <h4 style="color:var(--cyan);font-size:13px;margin-bottom:8px">🔵 الحماية العربية</h4>
+    <p style="color:var(--text2);font-size:12px;line-height:1.8">القانون اللبناني 81/2018 يُعرِّف البيانات الصحية والدينية والسياسية كبيانات حساسة. القانون الإماراتي يُضيف البيانات البيومترية والمالية والجنائية. السعودية: الضوابط المعلوماتية تحمي المعلومات ذات الطابع الشخصي.</p>
+  </div>
+</div>
+</div>
+</div>
+`,
+  quiz:{
+    q:"في قضية Cambridge Analytica، 270,000 مستخدم استخدموا التطبيق طوعاً، لكن تأثرت بيانات 87 مليون. ما الثغرة القانونية التي أتاحت ذلك؟",
+    opts:["Facebook اخترقت أنظمة حكومية للحصول على البيانات","سياسة Facebook أتاحت للتطبيقات جمع بيانات أصدقاء المستخدمين دون موافقتهم","المستخدمون وافقوا جميعاً عبر بند مخفي في سياسة الخصوصية","Cambridge Analytica سرقت البيانات عبر هجوم تقني مباشر"],
+    ans:1,
+    explain:"الثغرة كانت في واجهة برمجة التطبيقات (API) القديمة لـ Facebook. حين يُفعِّل مستخدم أي تطبيق، كان للتطبيق حق الوصول لبيانات كل أصدقائه دون الحاجة لموافقتهم. هذا ما يُسميه GDPR 'معالجة دون أساس قانوني' — الأصدقاء الـ87 مليون لم يوافقوا أبداً. Facebook كانت مسؤولة كـ Controller عن تصميم هذا النظام المعيب."
+  }
+},
+
+{
+  title:"الملكية الفكرية الرقمية",
+  sub:"حقوق النشر · البرمجيات · Oracle v. Google",
+  icon:"💡",
+  content:`
+<div class="mod-header">
+  <div class="mod-tag">الوحدة 06 · الملكية الفكرية</div>
+  <h2 class="mod-title">الملكية الفكرية في البيئة الرقمية</h2>
+  <p class="mod-desc">الملكية الفكرية الرقمية تُشكِّل تضارباً فريداً: التقنية تتيح النسخ الفوري بلا تكلفة، بينما القانون يحمي الإبداع. فهم هذا التوازن هو جوهر دورك كمحامٍ في هذا المجال.</p>
+</div>
+
+<div class="section">
+<div class="section-title">قضية Oracle v. Google — أطول معركة قانونية في تاريخ التقنية</div>
+<div class="case-card">
+  <div class="case-header">
+    <div class="case-icon">⚔️</div>
+    <div class="case-meta">
+      <div class="case-title">Oracle America, Inc. v. Google LLC</div>
+      <div class="case-subtitle">المحكمة العليا الأمريكية · 11 سنة من التقاضي · نزاع بقيمة $9 مليار</div>
+    </div>
+  </div>
+  <div class="case-body">
+    <div class="case-facts">
+      <div class="fact-item"><div class="fact-label">مدة القضية</div><div class="fact-val">11 سنة</div></div>
+      <div class="fact-item"><div class="fact-label">المبلغ المطالَب به</div><div class="fact-val">$9 مليار</div></div>
+      <div class="fact-item"><div class="fact-label">الحكم النهائي</div><div class="fact-val">فوز Google</div></div>
+      <div class="fact-item"><div class="fact-label">محكمة الفصل</div><div class="fact-val">SCOTUS 2021</div></div>
+    </div>
+    <p style="color:var(--text2);font-size:14px;line-height:1.9;margin-bottom:16px">
+      <strong style="color:var(--text)">جوهر النزاع:</strong> Google طوّرت نظام Android باستخدام 11,500 سطر من شفرة Java API التي طوّرتها Sun Microsystems (اشترتها Oracle لاحقاً). السؤال: هل يحق لـ Google استخدام هذه الـ API دون ترخيص؟
+    </p>
+    <div class="case-timeline">
+      <div class="timeline-item"><div class="tl-date">2007-2008</div><div class="tl-text">Google تطوّر Android وتستخدم Java API من Sun — بإذن ضمني (Sun كانت تريد Java في كل مكان)</div></div>
+      <div class="timeline-item"><div class="tl-date">يناير 2010</div><div class="tl-text">Oracle تشتري Sun مقابل $7.4 مليار — وتكتشف "منجم ذهب" في Android</div></div>
+      <div class="timeline-item"><div class="tl-date">أغسطس 2010</div><div class="tl-text">Oracle ترفع دعوى ضد Google بتهمة انتهاك 37 Java API — تطالب بـ $9.3 مليار</div></div>
+      <div class="timeline-item"><div class="tl-date">2016-2018</div><div class="tl-text">هيئة المحلفين: Google انتهكت حقوق الملكية لكنها تقع تحت "الاستخدام العادل" (Fair Use)</div></div>
+      <div class="timeline-item"><div class="tl-date">أبريل 2021</div><div class="tl-text">المحكمة العليا: 6-2 لصالح Google — الاستخدام كان "تحويلياً" (Transformative) وبالتالي Fair Use</div></div>
+    </div>
+    <div class="legal-outcome">
+      <div class="lo-title">⚖️ المبدأ القانوني الذي أرسته القضية</div>
+      <div class="lo-text">
+        <strong>هل APIs محمية بحقوق النشر؟</strong> الجواب: نعم — لكن استخدامها في سياق إبداعي جديد قد يقع تحت "الاستخدام العادل". الاختبار الرباعي للـ Fair Use: (1) طبيعة الاستخدام التجاري، (2) طبيعة العمل المحمي، (3) حجم ما أُخذ، (4) أثره على السوق. Google انتصرت لأن Android أنشأ سوقاً جديداً تماماً (الهواتف الذكية) لا يُنافس Java البيئية الأصلية.
+      </div>
+    </div>
+    <div class="tip">كمحامٍ: قبل أن تستشير شركة ناشئة تُدمج كود مفتوح المصدر في منتجها التجاري، افحص: نوع الرخصة (MIT / GPL / Apache)، هل الاستخدام "تحويلي"، هل تطور المنتج في سوق تنافسي للمالك الأصلي؟</div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">أنواع حماية الملكية الفكرية الرقمية</div>
+<div style="overflow-x:auto">
+<table class="comp-table">
+<tr><th>نوع الحماية</th><th>ما يحميه</th><th>مدة الحماية</th><th>الإجراء المطلوب</th><th>أمثلة رقمية</th></tr>
+<tr>
+  <td><strong>حق النشر (Copyright)</strong></td>
+  <td>الأعمال الإبداعية: البرمجيات، الموسيقى، الكتب، الصور، الألعاب</td>
+  <td>حياة المؤلف + 70 سنة</td>
+  <td>ينشأ تلقائياً — لا يحتاج تسجيلاً</td>
+  <td>Netflix Originals، ألعاب PlayStation، مقالات ويكيبيديا</td>
+</tr>
+<tr>
+  <td><strong>براءة الاختراع (Patent)</strong></td>
+  <td>الاختراعات والابتكارات التقنية والوظيفية</td>
+  <td>20 سنة من تاريخ الطلب</td>
+  <td>تسجيل إلزامي + رسوم سنوية</td>
+  <td>خوارزمية PageRank لـ Google، بصمة الوجه في iPhone</td>
+</tr>
+<tr>
+  <td><strong>العلامة التجارية (Trademark)</strong></td>
+  <td>الأسماء، الشعارات، الألوان المميزة للشركات</td>
+  <td>قابل للتجديد إلى الأبد</td>
+  <td>تسجيل + استمرار الاستخدام</td>
+  <td>شعار Apple، اسم Google، شكل زجاجة Coca-Cola</td>
+</tr>
+<tr>
+  <td><strong>الأسرار التجارية (Trade Secrets)</strong></td>
+  <td>المعلومات القيّمة التي تُحفظ سرية</td>
+  <td>ما دامت سرية</td>
+  <td>إجراءات سرية داخلية كافية</td>
+  <td>خوارزمية توصية Netflix، وصفة Coca-Cola، كود مصدر مغلق</td>
+</tr>
+</table>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">سيناريو: موظف سابق أخذ الكود معه</div>
+<div class="scenario-card">
+  <div class="sc-header">
+    <span class="sc-badge">سيناريو ملكية فكرية</span>
+    <span class="sc-title">سرقة الكود التجاري — موظف انضم للمنافس</span>
+  </div>
+  <div class="sc-body">
+    <div class="sc-situation">
+      <div class="sc-sit-label">الموقف</div>
+      <div class="sc-sit-text">شركة SaaS تستعين بك. مهندسهم الأول استقال وانضم لمنافسهم. بعد 3 أشهر، اكتشفوا أن المنافس أطلق منتجاً مطابقاً لمنتجهم بشكل مريب، وأن المهندس نسخ مستودع الكود قبل مغادرته بيوم واحد.</div>
+    </div>
+    <ol class="step-list">
+      <li><strong>الحفاظ على الأدلة — الأولوية القصوى:</strong> سجلات الشبكة التي تُثبت تنزيل الكود (Git logs, VPN logs, USB logs). لا تطلب من فريق تقنية المعلومات "فحص" الأجهزة — قد يُتلفون الأدلة. استعن بمحقق جنائي رقمي معتمد</li>
+      <li><strong>مراجعة عقد العمل:</strong> هل يتضمن شرط سرية (NDA)؟ شرط عدم منافسة (Non-compete)؟ بند ملكية الإنتاج الفكري؟ هذه البنود تُحدد قوة موقفك</li>
+      <li><strong>إجراء قانوني مزدوج:</strong> ضد الموظف (انتهاك NDA، سرقة أسرار تجارية) وضد الشركة المنافسة (إذا أثبت أنهم كانوا يعلمون — تحريض على الانتهاك)</li>
+      <li><strong>طلب أمر مؤقت (Injunction):</strong> وقف استخدام المنتج المنافس ريثما تُفصل المحكمة. يحتاج: إثبات ضرر وشيك، احتمال النجاح في الدعوى الأصلية</li>
+      <li><strong>التقدير التجاري:</strong> قيّم — هل الدعوى تستحق عاماً من التقاضي والتكلفة؟ أحياناً اتفاق تسوية أسرع وأجدى: وقف استخدام الكود مقابل عدم الملاحقة الجنائية</li>
+    </ol>
+    <div class="doc-box">
+بند سرية نموذجي في عقد العمل
+─────────────────────────────
+يتعهد الموظف بعدم الإفصاح عن أي معلومات سرية
+تتعلق بأعمال الشركة، بما فيها:
+- الكود المصدري وقواعد البيانات
+- قوائم العملاء والاستراتيجيات التجارية
+- الخوارزميات والنماذج التحليلية
+
+تنطبق هذه الالتزامات لمدة [3 سنوات] بعد انتهاء العمل.
+المخالفة تُعرِّض الموظف للمساءلة المدنية والجنائية.
+    </div>
+  </div>
+</div>
+</div>
+`,
+  quiz:{
+    q:"في قضية Oracle v. Google، انتصرت Google رغم استخدامها 11,500 سطر من Java API. ما المبدأ القانوني الذي أنقذها؟",
+    opts:["Java كانت برمجية مفتوحة المصدر تماماً لا تخضع للحماية","الاستخدام كان 'تحويلياً' (Transformative Use) يقع تحت مبدأ الاستخدام العادل (Fair Use)","المحكمة قررت أن APIs لا يمكن حمايتها بحقوق النشر","اتفاقية سرية قديمة بين Google وSun أعطت Google حق الاستخدام"],
+    ans:1,
+    explain:"مبدأ Fair Use الأمريكي (17 U.S.C. § 107) يحمي بعض الاستخدامات حتى بدون ترخيص. أحد المعايير الأساسية هو: هل الاستخدام 'تحويلي'؟ أي هل أنشأ قيمة جديدة أو غرضاً جديداً؟ المحكمة العليا رأت أن Google استخدمت Java API لبناء نظام هاتف ذكي — سياق مختلف جذرياً عن البيئة الأصلية (الخوادم والحاسوب). لذا لم يضر بسوق Oracle الأصلي."
+  }
+},
+
+{
+  title:"الأدلة الرقمية في المحاكم",
+  sub:"الجنائيات الرقمية · القبول القانوني · سلسلة الحضانة",
+  icon:"🔍",
+  content:`
+<div class="mod-header">
+  <div class="mod-tag">الوحدة 07 · الأدلة الرقمية</div>
+  <h2 class="mod-title">الأدلة الرقمية في المحاكم — الفن والعلم</h2>
+  <p class="mod-desc">الأدلة الرقمية هي ساحة المعركة الفعلية في قضايا القانون السيبراني. معرفة كيفية الحصول عليها، الحفاظ عليها، ومهاجمتها في المحكمة، هي مهارة تُميز المحامي العادي عن المتخصص الاستثنائي.</p>
+</div>
+
+<div class="section">
+<div class="section-title">قضية US v. Comprehensive Drug Testing — حدود تفتيش الأجهزة الرقمية</div>
+<div class="case-card">
+  <div class="case-header">
+    <div class="case-icon">🔍</div>
+    <div class="case-meta">
+      <div class="case-title">United States v. Comprehensive Drug Testing, Inc.</div>
+      <div class="case-subtitle">المحكمة الفيدرالية الأمريكية (9th Circuit) · 2010 · مبدأ تأسيسي في التفتيش الرقمي</div>
+    </div>
+  </div>
+  <div class="case-body">
+    <div style="color:var(--text2);font-size:14px;line-height:1.9;margin-bottom:16px">
+      <strong style="color:var(--text)">الوقائع:</strong> الحكومة الأمريكية كانت تحقق في تعاطي الستيرويد في البيسبول المحترف. أصدرت مذكرة تفتيش لشركة اختبار المخدرات للحصول على نتائج 10 لاعبين بعينهم. لكن عند التفتيش الفعلي، استولت على قواعد بيانات تحتوي نتائج <strong>4,000 لاعب</strong> لم تكن مُستهدَفين في أمر التفتيش.
+    </div>
+    <div class="two-col">
+      <div class="legal-outcome">
+        <div class="lo-title">⚖️ حكم المحكمة</div>
+        <div class="lo-text">
+          المحكمة قررت إلغاء الاستيلاء الزائد. أرست مبدأ "السياج الرقمي" — أمر التفتيش الرقمي يجب أن يحدد بدقة ما يُبحث عنه، وما تجاوز الأمر يُعاد أو يُتلف. الدليل المأخوذ بتجاوز الأمر = دليل غير مشروع قابل للإسقاط.
+        </div>
+      </div>
+      <div class="highlight-box" style="margin:0">
+        <div class="hb-title">💡 الدرس العملي</div>
+        <div class="hb-body">إذا دافعت عن موكل في قضية جرائم معلوماتية — أول ما تفحصه: هل أمر التفتيش كان محدداً كفاية؟ هل الشرطة أخذت أكثر مما خوّلها الأمر؟ هذا دفعٌ إجرائي قد يُسقط كل الأدلة.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">أنواع الأدلة الرقمية وكيفية قبولها</div>
+<div style="overflow-x:auto">
+<table class="comp-table">
+<tr><th>نوع الدليل</th><th>أمثلة</th><th>شروط القبول</th><th>نقاط الضعف القابلة للطعن</th></tr>
+<tr>
+  <td><strong>الرسائل الإلكترونية</strong></td>
+  <td>إيميلات، واتساب، SMS</td>
+  <td>تحديد المرسل والمستقبل، نسخة أصلية أو مصادق عليها</td>
+  <td>التزوير، سرقة الحساب، إرسال دون علم صاحب الجهاز</td>
+</tr>
+<tr>
+  <td><strong>سجلات السيرفر</strong></td>
+  <td>Server Logs, Access Logs</td>
+  <td>سلسلة الحضانة، شهادة مختص تقني معتمد</td>
+  <td>دقة الساعة الرقمية، إمكانية التزوير من قبل مسؤول السيرفر</td>
+</tr>
+<tr>
+  <td><strong>بيانات IP</strong></td>
+  <td>عنوان IP المتهم</td>
+  <td>سجلات مزود الخدمة + ربطه بالجهاز والشخص</td>
+  <td>VPN، Tor، شبكات عامة (مقهى، فندق)، عائلة تشارك الإنترنت</td>
+</tr>
+<tr>
+  <td><strong>الصور والفيديو</strong></td>
+  <td>لقطات شاشة، تسجيلات كاميرات</td>
+  <td>التحقق من عدم التعديل (Hash), metadata</td>
+  <td>Deepfake، التعديل بـ Photoshop، انعدام metadata</td>
+</tr>
+<tr>
+  <td><strong>البيانات الوصفية (Metadata)</strong></td>
+  <td>وقت إنشاء الملف، موقع GPS في الصورة</td>
+  <td>استخراج بأداة معتمدة جنائياً</td>
+  <td>يمكن تعديل الـ metadata، قد يكون متعارضاً مع المنطقة الزمنية</td>
+</tr>
+</table>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">سلسلة الحضانة — العمود الفقري للدليل الرقمي</div>
+<div class="info-card">
+<h4>Chain of Custody — ما هي ولماذا تهمك؟</h4>
+<p style="color:var(--text2);line-height:1.9;margin-bottom:16px">
+سلسلة الحضانة هي التوثيق الكامل لكل من تعامل مع الدليل الرقمي منذ لحظة جمعه حتى عرضه أمام المحكمة. أي انقطاع في هذه السلسلة يُعطيك ذريعة للطعن في مصداقية الدليل.
+</p>
+<div class="step-list" style="list-style:none">
+<li style="border-right:3px solid var(--green)"><strong>الخطوة 1 — الجمع:</strong> من جمع الدليل؟ متى؟ من شهد عملية الجمع؟ تصوير الجهاز قبل لمسه</li>
+<li style="border-right:3px solid var(--gold)"><strong>الخطوة 2 — التعبئة والختم:</strong> وضع الجهاز في كيس مضاد للكهرباء الاستاتيكية، ختمه برقم مرجعي</li>
+<li style="border-right:3px solid var(--blue)"><strong>الخطوة 3 — النقل:</strong> توثيق من نقله وكيف، الحفاظ على درجة الحرارة والمغناطيسية</li>
+<li style="border-right:3px solid var(--purple)"><strong>الخطوة 4 — التحليل:</strong> المحلل يعمل على نسخة طبق الأصل (Forensic Image) لا على الأصل</li>
+<li style="border-right:3px solid var(--orange)"><strong>الخطوة 5 — التحقق:</strong> Hash MD5/SHA-256 يُثبت عدم التعديل — أي تغيير يُغير الـ Hash كلياً</li>
+<li style="border-right:3px solid var(--cyan)"><strong>الخطوة 6 — المحكمة:</strong> شهادة خبير يُثبت كل ما سبق، ويُفسِّر النتائج بلغة يفهمها القاضي</li>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">سيناريو: مهاجمة دليل IP أمام المحكمة</div>
+<div class="scenario-card">
+  <div class="sc-header">
+    <span class="sc-badge">مهارة المحاكم</span>
+    <span class="sc-title">الدفع ضد دليل عنوان IP — كيف تُفككه</span>
+  </div>
+  <div class="sc-body">
+    <div class="sc-situation">
+      <div class="sc-sit-label">الموقف</div>
+      <div class="sc-sit-text">موكلك متهم باختراق موقع إلكتروني. الادعاء يستند إلى سجلات تُظهر أن عنوان IP موكلك (المنزلي) استخدم للدخول للموقع المخترق. موكلك يُنكر بشكل قاطع.</div>
+    </div>
+    <ol class="step-list">
+      <li><strong>اطعن في ربط الـ IP بالشخص:</strong> الـ IP يحدد جهاز الراوتر — لا الشخص بعينه. من يشارك الإنترنت المنزلي؟ هل زار أحد المنزل وقتها؟ هل الراوتر محمي بكلمة مرور؟ شبكة WiFi مفتوحة = أي شخص قريب</li>
+      <li><strong>أثِر احتمال الاختراق:</strong> هل جهاز موكلك نفسه قد يكون مُخترَقاً وبُعِث منه بدون علمه؟ اطلب فحصاً جنائياً مستقلاً للجهاز</li>
+      <li><strong>فحص دقة الساعة في السجلات:</strong> سجلات السيرفر تعتمد على ساعة السيرفر — هل هي متزامنة؟ فارق ثوانٍ قد يُغير التسلسل الزمني</li>
+      <li><strong>طعن في سلسلة الحضانة:</strong> من استخرج السجلات؟ هل نُفِّذ الـ Hash للتحقق؟ هل المحقق معتمد في الجنائيات الرقمية؟</li>
+      <li><strong>استدعِ خبيراً مضاداً:</strong> خبيرك يشرح للقاضي/المحلفين: IP ليس بصمة إصبع — إنه عنوان يتشاركه أحياناً مئات الأشخاص (NAT، Carrier-grade NAT)</li>
+    </ol>
+    <div class="warn">لا تعتمد على الخبير التقني وحده. القضاة والمحلفون لا يفهمون التقنية — مهمتك كمحامٍ ترجمة التعقيد التقني إلى لغة قانونية وإنسانية مقنعة.</div>
+  </div>
+</div>
+</div>
+`,
+  quiz:{
+    q:"أثناء الدفاع عن موكل في قضية اختراق، اكتشفت أن الشرطة أخذت قاعدة بيانات كاملة تضم 4,000 شخص بينما أمر التفتيش يسمح بفحص بيانات 10 أشخاص فقط. ما الدفع القانوني المناسب؟",
+    opts:["تقديم دليل براءة موكلك من الجريمة المتهم بها","المطالبة بإسقاط الأدلة المأخوذة بتجاوز نطاق أمر التفتيش (قاعدة الاستبعاد / Exclusionary Rule)","طلب محاكمة جديدة أمام هيئة محلفين مختلفة","تقديم طعن أمام محكمة الاستئناف مباشرة دون انتظار الحكم"],
+    ans:1,
+    explain:"قاعدة الاستبعاد (Exclusionary Rule) في القانون الأمريكي، وما يقابلها في معظم الأنظمة القانونية، تقضي بأن الأدلة المجموعة بانتهاك للضمانات الدستورية (كالتفتيش بلا أمر مشروع) يجب إسقاطها. قضية US v. CDT أرست أن أمر التفتيش الرقمي يجب أن يكون محدداً، وما تجاوزه = غير مشروع. الدفع يُقدَّم كطلب إسقاط قبل الجلسة (Motion to Suppress)."
+  }
+},
+
+{
+  title:"المسؤولية القانونية والامتثال",
+  sub:"British Airways · Uber CISO · مسؤولية الشركات",
+  icon:"🏛️",
+  content:`
+<div class="mod-header">
+  <div class="mod-tag">الوحدة 08 · المسؤولية والامتثال</div>
+  <h2 class="mod-title">المسؤولية القانونية والامتثال المؤسسي</h2>
+  <p class="mod-desc">المسؤولية القانونية في الجرائم الإلكترونية تمتد من الفرد إلى المدير التنفيذي إلى الشركة بأكملها. فهم هذا المشهد يجعلك مستشاراً استراتيجياً لا مجرد محامٍ.</p>
+</div>
+
+<div class="section">
+<div class="section-title">قضية British Airways — كيف تُفاوض على تخفيض الغرامة بـ 90%</div>
+<div class="case-card">
+  <div class="case-header">
+    <div class="case-icon">✈️</div>
+    <div class="case-meta">
+      <div class="case-title">British Airways — خرق GDPR والغرامة المُخفَّضة</div>
+      <div class="case-subtitle">هيئة حماية البيانات البريطانية (ICO) · 2018-2020 · درس في إدارة الأزمات القانونية</div>
+    </div>
+  </div>
+  <div class="case-body">
+    <div class="case-facts">
+      <div class="fact-item"><div class="fact-label">الغرامة الأولية</div><div class="fact-val">£183.39 مليون</div></div>
+      <div class="fact-item"><div class="fact-label">الغرامة النهائية</div><div class="fact-val">£20 مليون</div></div>
+      <div class="fact-item"><div class="fact-label">نسبة التخفيض</div><div class="fact-val">89%</div></div>
+      <div class="fact-item"><div class="fact-label">المتضررون</div><div class="fact-val">500,000 عميل</div></div>
+    </div>
+    <div style="color:var(--text2);font-size:14px;line-height:1.9;margin-bottom:16px">
+      <strong style="color:var(--text)">ما حدث:</strong> في سبتمبر 2018، اكتشفت BA أن بيانات بطاقات ائتمان وتفاصيل سفر 500,000 عميل سُرِّبت لمدة شهرين. استخدم المهاجمون تقنية Skimming عبر كود JavaScript ضار زُرع في موقع BA — عند دفع العملاء ثمن تذاكرهم، كانت بيانات بطاقاتهم ترسَل للمهاجمين في الوقت الفعلي.
+    </div>
+    <div class="case-timeline">
+      <div class="timeline-item"><div class="tl-date">أغسطس 2018</div><div class="tl-text">زرع الكود الضار في موقع BA — دون أن تكتشفه الشركة</div></div>
+      <div class="timeline-item"><div class="tl-date">سبتمبر 2018</div><div class="tl-text">BA تكتشف الخرق — تُخطر ICO في غضون 72 ساعة (أداء ممتاز)</div></div>
+      <div class="timeline-item"><div class="tl-date">يوليو 2019</div><div class="tl-text">ICO تُعلن نيتها فرض غرامة £183.39 مليون — 1.5% من مبيعات BA العالمية</div></div>
+      <div class="timeline-item"><div class="tl-date">أكتوبر 2020</div><div class="tl-text">الغرامة النهائية: £20 مليون فقط — تخفيض 89% بسبب جائحة كوفيد والاستجابة الجيدة</div></div>
+    </div>
+    <div class="legal-outcome">
+      <div class="lo-title">⚖️ لماذا خُفِّضت الغرامة؟ — درس في إدارة الأزمة القانونية</div>
+      <div class="lo-text">
+        <strong>عوامل التخفيف التي استخدمها محامو BA:</strong><br>
+        1. الإخطار الفوري لـ ICO في 72 ساعة — أداء ممتثل<br>
+        2. التعاون الكامل مع التحقيق دون مقاومة<br>
+        3. إجراءات تصحيحية فورية وشاملة<br>
+        4. تأثير جائحة كوفيد على الملاحة الجوية — اعتبارات التناسب<br>
+        5. لا توجد أدلة على سوء نية أو إهمال جسيم متعمد<br>
+        <strong>الدرس:</strong> الاستجابة الصحيحة للخرق أهم أحياناً من الخرق نفسه.
+      </div>
+    </div>
+    <div class="tip">كمستشار أزمات: عندما يتصل بك عميل مُختَرَق في الساعة الثالثة صباحاً، قائمة أولوياتك: (1) احتواء الضرر، (2) الإخطار القانوني في الوقت، (3) التوثيق، (4) التعاون مع المحققين. هذه الأفعال ستُحدد الغرامة لاحقاً أكثر مما يحددها الخرق نفسه.</div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">قضية Uber — إدانة CISO جنائياً شخصياً</div>
+<div class="case-card">
+  <div class="case-header">
+    <div class="case-icon">🚕</div>
+    <div class="case-meta">
+      <div class="case-title">US v. Joseph Sullivan — CISO يُدان جنائياً</div>
+      <div class="case-subtitle">المحكمة الفيدرالية الأمريكية · 2022 · سابقة تاريخية</div>
+    </div>
+  </div>
+  <div class="case-body">
+    <div class="case-facts">
+      <div class="fact-item"><div class="fact-label">المتهم</div><div class="fact-val">Joseph Sullivan</div></div>
+      <div class="fact-item"><div class="fact-label">منصبه</div><div class="fact-val">Chief Security Officer</div></div>
+      <div class="fact-item"><div class="fact-label">الحكم</div><div class="fact-val">إدانة بجنحتين</div></div>
+      <div class="fact-item"><div class="fact-label">الحكم النهائي</div><div class="fact-val">3 سنوات مراقبة</div></div>
+    </div>
+    <p style="color:var(--text2);font-size:14px;line-height:1.9;margin-bottom:16px">
+      <strong style="color:var(--text)">ما فعله Sullivan:</strong> في أكتوبر 2016، اخترق قراصنة بيانات 57 مليون راكب وسائق Uber. بدلاً من الإخطار الإلزامي، دفع Sullivan مبلغ $100,000 للمخترقَين ووثّق الدفع كـ "مكافأة اكتشاف ثغرات" — أي غطّى الخرق. اكتُشف الأمر عام 2017 حين تغيّرت قيادة Uber وفتحت تحقيقاً داخلياً.
+    </p>
+    <div class="legal-outcome">
+      <div class="lo-title">⚖️ تداعيات تاريخية على القانون السيبراني</div>
+      <div class="lo-text">
+        لأول مرة في التاريخ، يُدان مسؤول أمن تنفيذي (C-level) شخصياً بسبب قرار إخفاء خرق بيانات. المبدأ الذي أرسته القضية: <strong>إخفاء خرق البيانات عن المنظمين = جريمة جنائية شخصية بحق المسؤول</strong>، حتى لو كانت الشركة تدفع غرامة مستقلة. هذا غيّر طبيعة المسؤولية — من مسؤولية مؤسسية فقط إلى مسؤولية فردية شخصية.
+      </div>
+    </div>
+    <div class="warn">مهمة جديدة لمستشاري الشركات: مراجعة بروتوكولات الاستجابة للخروقات وتوضيح لمجالس الإدارة والمديرين أن إخفاء الخرق أشد خطورة قانونية من الخرق نفسه — ليس على الشركة فحسب، بل عليهم شخصياً.</div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">هرم المسؤولية القانونية في الجرائم السيبرانية</div>
+<div class="three-col">
+  <div class="info-card" style="border-color:rgba(239,68,68,0.3)">
+    <h4>👤 المسؤولية الفردية</h4>
+    <ul style="color:var(--text2);font-size:13px;line-height:1.9;padding-right:16px">
+      <li>الموظف الذي يُهرِّب البيانات</li>
+      <li>المدير الذي يُخفي الخرق</li>
+      <li>المبرمج الذي يزرع باباً خلفياً</li>
+      <li>المحقق الذي يتجاوز أمر التفتيش</li>
+    </ul>
+  </div>
+  <div class="info-card" style="border-color:rgba(249,115,22,0.3)">
+    <h4>🏢 مسؤولية الشركة</h4>
+    <ul style="color:var(--text2);font-size:13px;line-height:1.9;padding-right:16px">
+      <li>الغرامات الإدارية (GDPR, FTC)</li>
+      <li>الدعاوى المدنية الجماعية</li>
+      <li>العقوبات التنظيمية القطاعية</li>
+      <li>تعليق الترخيص / حظر النشاط</li>
+    </ul>
+  </div>
+  <div class="info-card" style="border-color:rgba(201,168,76,0.3)">
+    <h4>🌍 المسؤولية الدولية</h4>
+    <ul style="color:var(--text2);font-size:13px;line-height:1.9;padding-right:16px">
+      <li>مسؤولية الدول عن الهجمات الحكومية</li>
+      <li>العقوبات الاقتصادية الدولية</li>
+      <li>الملاحقة عبر الإنتربول</li>
+      <li>التحكيم الدولي</li>
+    </ul>
+  </div>
+</div>
+</div>
+`,
+  quiz:{
+    q:"استناداً إلى قضية Uber / Joseph Sullivan، ما الفعل الذي حوّل الأمر من مسؤولية مؤسسية إلى إدانة جنائية شخصية؟",
+    opts:["تعيين Sullivan في المنصب رغم عدم كفاءته التقنية","إخفاء خرق البيانات عن المنظمين ودفع المخترقَين مقابل الصمت تحت ذريعة 'مكافأة ثغرات'","سماحه بوصول موظفين غير مخوّلين لأنظمة حساسة","فشله في تطوير بروتوكولات أمنية كافية قبل الخرق"],
+    ans:1,
+    explain:"الجريمة لم تكن الخرق في حد ذاته — بل كانت إخفاءه بشكل متعمد. Sullivan دفع $100,000 للمخترقَين ووثّق الدفع كـ 'Bug Bounty' لإخفاء طبيعته الحقيقية. هذا شكّل: (1) إعاقة العدالة بإخفاء جريمة، (2) احتيالاً في توثيق الدفع. المبدأ: في قانون الجرائم الإلكترونية، التستر أشد خطورة من الخرق نفسه على المستوى الجنائي الشخصي."
+  }
+},
+
+{
+  title:"مهارات المحامي المتخصص",
+  sub:"التفاوض · الخبراء التقنيون · eDiscovery",
+  icon:"⚔️",
+  content:`
+<div class="mod-header">
+  <div class="mod-tag">الوحدة 09 · مهارات التخصص</div>
+  <h2 class="mod-title">مهارات المحامي المتخصص في القانون السيبراني</h2>
+  <p class="mod-desc">المعرفة القانونية ضرورية، لكنها غير كافية. هذه الوحدة تُرسِّخ المهارات العملية التي تُميز المحامي العادي عن المتخصص الذي تُبحث عنه الشركات الكبرى.</p>
+</div>
+
+<div class="section">
+<div class="section-title">التفاوض في القضايا السيبرانية — فن مختلف</div>
+<div class="info-card">
+<h4>ما الذي يختلف في التفاوض السيبراني؟</h4>
+<p style="color:var(--text2);line-height:1.9;margin-bottom:16px">التفاوض في القضايا الإلكترونية لا يشبه التفاوض التقليدي. الطرفان لا يرون الصورة الكاملة — الادعاء لا يعرف ما في يد الدفاع من أدلة تقنية، والدفاع لا يعرف مدى قوة أدلة الادعاء الجنائية. هذا يخلق فرصاً وتهديدات فريدة.</p>
+<div class="two-col">
+<div>
+<h4 style="color:var(--gold);margin-bottom:8px">🎯 نقاط القوة في التفاوض</h4>
+<ul style="color:var(--text2);font-size:13px;line-height:1.9;padding-right:16px">
+  <li>الأدلة الرقمية قابلة للطعن التقني</li>
+  <li>تعقيد القضايا يُثقل المحاكم</li>
+  <li>خبرتك التقنية تُرهب الخصم</li>
+  <li>الجمهور لا يفهم التقنية (إذا كانت هيئة محلفين)</li>
+</ul>
+</div>
+<div>
+<h4 style="color:var(--red);margin-bottom:8px">⚠️ نقاط الضعف في التفاوض</h4>
+<ul style="color:var(--text2);font-size:13px;line-height:1.9;padding-right:16px">
+  <li>الأدلة الرقمية غالباً قاطعة جداً (سجلات، logs)</li>
+  <li>تعاون متهمين آخرين قد يُغرق موكلك</li>
+  <li>الأحكام السيبرانية قد تكون قاسية جداً</li>
+  <li>الضرر الممتد يزيد التعويضات المدنية</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">eDiscovery — الإفصاح الإلكتروني</div>
+<div class="info-card">
+<h4>ما هو الـ eDiscovery وكيف يُغير نمط العمل؟</h4>
+<p style="color:var(--text2);line-height:1.9;margin-bottom:16px">
+في أي دعوى مدنية أمريكية (وبشكل متزايد في أوروبا)، يحق لأطراف النزاع طلب الاطلاع على الأدلة الإلكترونية لدى الطرف الآخر — الإيميلات، المحادثات، الملفات. هذا "الاكتشاف الإلكتروني" تحوّل إلى صناعة بمليارات الدولارات.
+</p>
+<div class="step-list" style="list-style:none">
+<li><strong>التعريف (Identification):</strong> تحديد أين تقع البيانات ذات الصلة — الإيميلات؟ قواعد البيانات؟ المراسلات؟ السحابة؟ شبكات التواصل؟</li>
+<li><strong>الحفظ (Preservation):</strong> أمر قانوني بعدم حذف أي شيء مرتبط — Legal Hold. الحذف المتعمد أثناء الدعوى = إتلاف أدلة (Spoliation) عقوبته شديدة</li>
+<li><strong>الجمع (Collection):</strong> استخراج البيانات من مصادرها بطريقة جنائية معتمدة لا تُغير metadata</li>
+<li><strong>المراجعة (Review):</strong> تصفية ملايين الوثائق بالذكاء الاصطناعي لإيجاد ذات الصلة — التكلفة: $1,500+ لكل غيغابايت</li>
+<li><strong>الإنتاج (Production):</strong> تسليم الوثائق للطرف الآخر بالصيغة المتفق عليها</li>
+</div>
+<div class="warn">eDiscovery هو أحد أغلى عناصر التقاضي التجاري. في شركة كبيرة، قد يبلغ حجم الإيميلات 10 تيرابايتات. مراجعتها يكلف ملايين الدولارات. دورك كمحامٍ إدارة هذه العملية بكفاءة — لا تترك موكلك يكتشف التكلفة مفاجأة.</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">العمل مع الخبراء التقنيين — الشراكة الحاسمة</div>
+<div class="scenario-card">
+  <div class="sc-header">
+    <span class="sc-badge">مهارة أساسية</span>
+    <span class="sc-title">كيف تختار خبيرك التقني وتعمل معه في المحكمة</span>
+  </div>
+  <div class="sc-body">
+    <div class="sc-situation">
+      <div class="sc-sit-label">لماذا الخبير التقني حاسم</div>
+      <div class="sc-sit-text">القاضي لا يفهم الكود، المحلف لا يعرف الـ SHA-256، والمدعي العام يعتمد على خبيره التقني ليُدين موكلك. خبيرك التقني هو أهم أداة في ترسانتك.</div>
+    </div>
+    <ol class="step-list">
+      <li><strong>معايير اختيار الخبير:</strong> الشهادات المعتمدة (CISSP, CEH, EnCE)، الخبرة في شهادة المحكمة سابقاً، قدرته على الشرح بلغة مبسطة، عدم تعارض المصالح مع الطرف الآخر</li>
+      <li><strong>التحضير المشترك:</strong> اعمل مع خبيرك لأسابيع قبل الجلسة — اجعله يشرح لك كما لو أنت لا تعرف شيئاً. إذا لم تفهمه، القاضي لن يفهمه</li>
+      <li><strong>في المحكمة — الاستجواب المباشر:</strong> قُد خبيرك خطوة بخطوة. استخدم العروض المرئية. اجعله يُقارن الدليل الرقمي بأشياء مألوفة (بصمة الإصبع، خط اليد)</li>
+      <li><strong>مواجهة خبير الخصم (Cross-examination):</strong> ابحث في تاريخ شهاداته السابقة، اقرأ تقريره بعمق، جهّز 3-5 أسئلة تُشكِّك في منهجيته أو قبوله للاحتمالات البديلة</li>
+      <li><strong>ادفع للخبير مقابلاً عادلاً:</strong> الخبير التقني عالي الجودة يكلف $300-500 بالساعة. هذا الاستثمار يصنع الفارق بين الإدانة والبراءة</li>
+    </ol>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">قراءة تقرير جنائي رقمي — مهارة لا غنى عنها</div>
+<div class="info-card">
+<h4>مكونات التقرير الجنائي الرقمي</h4>
+<div style="overflow-x:auto">
+<table class="comp-table">
+<tr><th>القسم</th><th>ما يتضمنه</th><th>ما تبحث عنه كمحامٍ</th></tr>
+<tr>
+  <td><strong>ملخص تنفيذي</strong></td>
+  <td>نتائج رئيسية بلغة غير تقنية</td>
+  <td>هل الاستنتاجات قاطعة أم احتمالية؟ ما درجة اليقين؟</td>
+</tr>
+<tr>
+  <td><strong>منهجية الفحص</strong></td>
+  <td>الأدوات المستخدمة، إجراءات الحصول على الدليل</td>
+  <td>هل الأدوات معتمدة دولياً؟ هل الإجراءات توافق معايير NIST/ISO?</td>
+</tr>
+<tr>
+  <td><strong>الأدلة والنتائج</strong></td>
+  <td>الملفات، السجلات، الأنشطة المكتشفة</td>
+  <td>هل الأدلة تحدد شخصاً بعينه أم جهازاً فقط؟ هل هناك تفسيرات بديلة؟</td>
+</tr>
+<tr>
+  <td><strong>الجداول الزمنية</strong></td>
+  <td>تسلسل الأحداث بالتوقيت الدقيق</td>
+  <td>هل التوقيت يتطابق مع ادعاءات الخصم؟ هل منطقة التوقيت صحيحة؟</td>
+</tr>
+<tr>
+  <td><strong>Hash والتحقق</strong></td>
+  <td>قيم MD5/SHA-256 للتحقق من عدم التعديل</td>
+  <td>هل قيم الـ Hash في التقرير تطابق تلك في سجل سلسلة الحضانة؟</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+`,
+  quiz:{
+    q:"خلال دعوى مدنية، طلب محامي الخصم الاطلاع على إيميلات شركة موكلك الداخلية ذات الصلة بالنزاع. حذف موكلك تلقائياً بعض الإيميلات بعد بدء الدعوى. ما العواقب القانونية المحتملة؟",
+    opts:["لا عواقب لأن الإيميلات ملك خاص للشركة","الحذف بعد بدء الدعوى قد يُعدّ إتلاف أدلة (Spoliation) يُعاقب عليه القاضي بعقوبات إجرائية","يتوجب تقديم تقرير للشرطة بالجهة التي طلبت الاطلاع على الإيميلات","يمكن تدارك الأمر بتقديم نسخة مختصرة من الإيميلات المحذوفة"],
+    ans:1,
+    explain:"Spoliation (إتلاف الأدلة) هو إتلاف أو حذف أو إخفاء أدلة ذات صلة بنزاع قانوني قائم أو متوقع. عند بدء الدعوى، يجب إصدار Legal Hold لمنع أي حذف. العقوبات تتراوح بين: افتراض المحكمة أن الإيميلات المحذوفة كانت ضارة لموكلك، إلى الغرامات المالية، إلى إسقاط الدعوى بالكامل أو الحكم لصالح الخصم. هذه من أخطر العواقب الإجرائية في التقاضي المدني."
+  }
+}
+
+]; // end MODULES array
+
+// ── STATE ──
+let cur = 0;
+const done = new Array(MODULES.length).fill(false);
+const qDone = new Array(MODULES.length).fill(false);
+const qAns = new Array(MODULES.length).fill(-1);
+
+function startCourse(){
+  document.getElementById('hero').style.display='none';
+  document.getElementById('app').style.display='block';
+  buildSidebar();
+  gotoMod(0);
+}
+function backToHero(){
+  document.getElementById('app').style.display='none';
+  document.getElementById('hero').style.display='flex';
+}
+function buildSidebar(){
+  const sl = document.getElementById('sidebar-list');
+  sl.innerHTML = MODULES.map((m,i)=>`
+    <button class="mod-btn ${done[i]?'done':''} ${i===cur?'active':''}" onclick="gotoMod(${i})">
+      <div class="mb-icon ${done[i]?'done-icon':''}">${done[i]?'✓':(i+1)}</div>
+      <div class="mb-text">
+        <span class="mb-name">${m.title}</span>
+        <span class="mb-sub">${m.sub}</span>
+      </div>
+    </button>`).join('');
+}
+function gotoMod(i){
+  cur = i;
+  buildSidebar();
+  renderMod(i);
+  document.getElementById('main').scrollTo(0,0);
+  updateProgress();
+}
+function updateProgress(){
+  const pct = Math.round((done.filter(Boolean).length/MODULES.length)*100);
+  document.getElementById('topbar-bar').style.width = pct+'%';
+  document.getElementById('topbar-pct').textContent = pct+'%';
+}
+function renderMod(i){
+  const m = MODULES[i];
+  const isLast = i === MODULES.length-1;
+  const qHTML = buildQuiz(i);
+  const navHTML = `
+<div class="content-nav">
+  <button class="btn-cn" onclick="gotoMod(${i-1})" ${i===0?'disabled':''}>◀ السابق</button>
+  <button class="btn-cn primary" onclick="advanceMod(${i})">${isLast?'✅ إنهاء الدورة':'التالي ▶'}</button>
+</div>`;
+  document.getElementById('main').innerHTML = m.content + qHTML + navHTML;
+}
+function buildQuiz(i){
+  const m = MODULES[i];
+  const q = m.quiz;
+  const letters = ['أ','ب','ج','د'];
+  const optsHTML = q.opts.map((o,idx)=>`
+    <div class="qw-opt" id="qopt-${i}-${idx}" onclick="ansQ(${i},${idx})">
+      <span class="opt-letter">${letters[idx]}</span>
+      <span>${o}</span>
+    </div>`).join('');
+  const doneState = qDone[i];
+  const explainClass = doneState ? 'show' : '';
+  const correctClass = doneState && qAns[i]===q.ans ? 'correct' : '';
+  const wrongClass = doneState && qAns[i]!==q.ans ? 'wrong' : '';
+  return `
+<div class="quiz-wrap">
+  <div class="qw-title">🧠 اختبر فهمك</div>
+  <div class="qw-sub">أجب عن السؤال التالي للمتابعة إلى الوحدة التالية</div>
+  <div class="qw-question">${q.q}</div>
+  <div class="qw-opts" id="qopts-${i}">${optsHTML}</div>
+  <div class="qw-explain ${explainClass}" id="qexplain-${i}">
+    <strong style="color:var(--gold)">التفسير التفصيلي: </strong>${q.explain}
+  </div>
+  <button class="btn-next" id="qnext-${i}" ${doneState?'style="display:block"':''} onclick="advanceMod(${i})">
+    ${i===MODULES.length-1?'✅ إنهاء الدورة':'التالي ▶'}
+  </button>
+</div>`;
+}
+function ansQ(mi, chosen){
+  if(qDone[mi]) return;
+  qDone[mi] = true;
+  qAns[mi] = chosen;
+  const q = MODULES[mi].quiz;
+  const opts = document.querySelectorAll(`[id^="qopt-${mi}-"]`);
+  opts.forEach((el,idx)=>{
+    if(idx===q.ans) el.classList.add('correct');
+    else if(idx===chosen && chosen!==q.ans) el.classList.add('wrong');
+    el.style.pointerEvents='none';
+  });
+  const explain = document.getElementById(`qexplain-${mi}`);
+  if(explain) explain.classList.add('show');
+  const btn = document.getElementById(`qnext-${mi}`);
+  if(btn) btn.style.display='block';
+  done[mi] = true;
+  buildSidebar();
+  updateProgress();
+}
+function advanceMod(i){
+  if(!qDone[i]){
+    const qwrap = document.querySelector('.quiz-wrap');
+    if(qwrap){qwrap.style.boxShadow='0 0 0 2px var(--red)';setTimeout(()=>qwrap.style.boxShadow='',1500);}
+    return;
+  }
+  if(i===MODULES.length-1){ showCert(); return; }
+  gotoMod(i+1);
+}
+function showCert(){
+  document.getElementById('main').innerHTML = `
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;padding:40px;text-align:center">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:48px;max-width:600px;width:100%">
+    <div style="font-size:3rem;margin-bottom:16px">✅</div>
+    <h2 style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--text1);margin-bottom:12px">أكملت الدورة بنجاح</h2>
+    <p style="font-size:14px;color:var(--text2);line-height:1.9;margin-bottom:20px">
+      أتممت جميع وحدات دورة القانون السيبراني للمحامي المتخصص.<br>
+      9 وحدات · 40+ قضية حقيقية · 25+ سيناريو تطبيقي
+    </p>
+    <button onclick="location.reload()" style="background:var(--accent);color:#fff;border:none;padding:12px 32px;border-radius:50px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer">
+      إعادة الدورة
+    </button>
+  </div>
+</div>`;
+}
+
+</script>
+</body>
+</html>
